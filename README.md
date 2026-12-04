@@ -12,8 +12,7 @@
 
 * **Повний цикл документів:** заявка, комерційна пропозиція (КП), рахунок на оплату, поставки, закупівлі, складський облік, розрахунок зарплати та діловодство.
 * **Два режими роботи:**
-  * **Версія 10.678 (Off-line):** автономна робота на одному робочому місці без мережі.
-  * **Версія 10.710 (Client-Server):** спільна робота кількох робочих місць з однією базою через звичайну спільну папку (Google Диск, OneDrive, Dropbox, Nextcloud/ownCloud, Mega, Syncthing або папку в локальній мережі). Окремий виділений сервер і платні хмарні сервіси не потрібні.
+    * **Версія 10.710 (Off-line & Client-Server):** спільна робота кількох робочих місць з однією базою через звичайну спільну папку (Google Диск, OneDrive, Dropbox, Nextcloud/ownCloud, Mega, Syncthing або папку в локальній мережі). Окремий виділений сервер і платні хмарні сервіси не потрібні.
 * **Схема «майстер і клієнти»:** клієнти вносять записи у власні бази, а майстер збирає їх і розсилає всім зміни (автоматично за розкладом або вручну по кнопці). Разом із записами передаються вкладення (файли документів).
 * **Безпека та контроль:** шифрування пакетів AES із загальним паролем, перевірка цілісності, розмежування прав кожного клієнта, захист від одночасного запуску двох майстрів.
 * **Розумне вікно конфліктів:** автоматично виявляє дублі рахунку на КП, переплати, списання більше залишку складу чи замовлення, відвантаження більше залишку.
@@ -24,7 +23,7 @@
 
 ## Описание на русском языке
 
-**Remember me (версии 10.678 Off-line и 10.710 Client-Server)** — программа для управленческого и складского учёта, оформления первичных документов (заявка, коммерческое предложение, счёт, поставки, закупки, склад, зарплата, делопроизводство) и контроля заказов.
+**Remember me (версия 10.710 Off-line & Client-Server)** — программа для управленческого и складского учёта, оформления первичных документов (заявка, коммерческое предложение, счёт, поставки, закупки, склад, зарплата, делопроизводство) и контроля заказов.
 
 * Работает локально или в режиме **клиент-сервер без выделенного сервера** (синхронизация через Google Диск, OneDrive, Dropbox, Nextcloud, Syncthing или локальную сеть).
 * Поддерживает шифрование обмена AES, гибкие права доступа пользователей и разрешение конфликтов при одновременной работе.
@@ -34,7 +33,7 @@
 
 ## English Summary
 
-**Remember me (v10.678 Off-line / v10.710 Client-Server)** is a lightweight Windows ERP/CRM desktop application (~2.4 MB) for small and medium businesses: order tracking, quotes, invoices, inventory/warehouse management, procurement, payroll, and document workflow.
+**Remember me (v10.710 Off-line & Client-Server)** is a lightweight Windows ERP/CRM desktop application (~2.4 MB) for small and medium businesses: order tracking, quotes, invoices, inventory/warehouse management, procurement, payroll, and document workflow.
 
 * **Serverless Client-Server Sync:** Collaborate across multiple workstations via shared folders (Google Drive, OneDrive, Dropbox, Nextcloud, Syncthing, or LAN) with AES packet encryption and conflict resolution.
 * **Instant Multi-language UI:** Switch between Ukrainian, Russian, and English on the fly.
@@ -44,5 +43,5 @@
 ## Як завантажити та встановити / Download
 
 1. Перейдіть у розділ **[Releases](../../releases)**.
-2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) або **`Remember_Setup_10.678.exe`** (локальна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
+2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
 3. Запустіть інсталятор на ПК з ОС Windows.
