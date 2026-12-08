@@ -1,4 +1,5 @@
 <meta name="google-site-verification" content="9f6RcBpnfdOAm7E9WBhUcWwJ-47rFLK6pfy6y8t-TlM" />
+<link rel="icon" type="image/png" href="asm-badge.png" />
 
 # Remember me (10.710) — Програма для управління підприємством, обліку та первинних документів
 
