@@ -59,7 +59,7 @@
 
 <div style="border-left:4px solid #0969da;background:#ddf4ff;color:#1f2328;padding:10px 16px;border-radius:6px;margin:16px 0;">
 <strong>ℹ️ Інсталятор поки не має цифрового підпису, тому Windows SmartScreen може показати попередження «невідомий видавець». Це нормально для нових програм без підпису.</strong><br><br>
-<strong>EN: The installer is not code-signed yet, so Windows SmartScreen may show an "unknown publisher" warning. This is normal for new unsigned programs.</strong>
+<strong>ℹ️ EN: The installer is not code-signed yet, so Windows SmartScreen may show an "unknown publisher" warning. This is normal for new unsigned programs.</strong>
 </div>
 
 ### Перевірка контрольної суми / Verify the download
