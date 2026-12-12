@@ -116,7 +116,8 @@ Get-FileHash .\Remember_Setup_10.710.exe -Algorithm SHA256
 | Вихідний код з коментарями / Commented source code | [Source_Commented](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Commented) |
 | Вихідний код для збирання / Source code for building | [Source_Build](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Build) |
 | Об'єктні файли, шаблони, довідка / Object files, templates, help | [Obj_Res](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Obj_Res) |
-| Каталог даних і БД / Data catalog (EN) | [Remember_me_Data_Catalog_v10.710_en.docx](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/Remember_me_Data_Catalog_v10.710_en.docx) |
+| Каталог даних і БД / Data catalog (EN) | [Remember_me_Data_Catalog_v10.710_en.docx](https://github.com/tehnaglad-assm/Remember-me-ERP/raw/main/Remember_me_Data_Catalog_v10.710_en.docx) |
+| Каталог даних і БД / Data catalog (RU) | [Remember_me_Data_Catalog_v10.710_ru.docx](https://github.com/tehnaglad-assm/Remember-me-ERP/raw/main/Remember_me_Data_Catalog_v10.710_ru.docx) |
 
 ---
 
