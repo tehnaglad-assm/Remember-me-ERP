@@ -7,6 +7,8 @@
 
 📥 **[ЗАВАНТАЖИТИ ОСТАННЮ ВЕРСІЮ (Releases)](https://github.com/tehnaglad-assm/Remember-me-ERP/releases)**
 
+📂 **[Вихідний код / Source code](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Commented)** · 📄 **[Ліцензія MIT / License](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/LICENSE)** · ⚠️ **[Застереження / Disclaimer](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/DISCLAIMER.md)**
+
 <!-- 📦 **[Дзеркало завантаження та вихідний код модуля БД на SourceForge](https://sourceforge.net/projects/remember-me-erp/)** -->
 
 ### ⚡ Технологічна перевага: Чистий Асемблер (Pure Assembly)
@@ -99,6 +101,25 @@ Get-FileHash .\Remember_Setup_10.710.exe -Algorithm SHA256
 
 ---
 
+## 🧩 Вихідний код, документація та ліцензія / Source code and license
+
+**UA:** Вихідний код програми відкритий і розповсюджується за ліцензією [MIT](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/LICENSE). Перед використанням програми для розрахунку зарплати, податків чи інших фінансових розрахунків прочитайте [застереження](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/DISCLAIMER.md): програма надається без гарантій, а ставки та параметри змінюються з часом, тому їх потрібно звіряти з чинним законодавством.
+
+**RU:** Исходный код программы открыт и распространяется по лицензии [MIT](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/LICENSE). Перед использованием программы для расчёта зарплаты, налогов или других финансовых расчётов прочитайте [предупреждение](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/DISCLAIMER.md): программа предоставляется без гарантий, а ставки и параметры со временем меняются, поэтому их нужно сверять с действующим законодательством.
+
+**EN:** The source code is open and released under the [MIT License](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/LICENSE). Please read the [disclaimer](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/DISCLAIMER.md) before using the program for payroll, tax or other financial calculations: it is provided without any warranty, and rates and parameters change over time.
+
+| Що / What | Де / Where |
+| :--- | :--- |
+| Про автора та проєкт / About the author (UA · RU · EN) | [README_AUTHOR.md](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/README_AUTHOR.md) |
+| Збирання з вихідного коду / Build instructions | [README_BUILD.md](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/README_BUILD.md) |
+| Вихідний код з коментарями / Commented source code | [Source_Commented](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Commented) |
+| Вихідний код для збирання / Source code for building | [Source_Build](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Build) |
+| Об'єктні файли, шаблони, довідка / Object files, templates, help | [Obj_Res](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Obj_Res) |
+| Каталог даних і БД / Data catalog (EN) | [Remember_me_Data_Catalog_v10.710_en.docx](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/Remember_me_Data_Catalog_v10.710_en.docx) |
+
+---
+
 ## 📊 Порівняння можливостей: Remember me vs 1С:Бухгалтерія / BAS
 
 Це програми різних класів: **1С / BAS** закриває регламентований бухгалтерський та податковий облік із планом рахунків і проводками, тоді як **Remember me (v10.710)** створена для швидкої щоденної операційної роботи (замовлення, склад, зарплата, діловодство) без складного впровадження та витрат на сервери.
@@ -130,4 +151,4 @@ Get-FileHash .\Remember_Setup_10.710.exe -Algorithm SHA256
 Усі пакети обміну між майстром і клієнтами шифруються алгоритмом **AES** із загальним паролем та перевіряються контрольними сумами. Кожні 15 хвилин програма робить автозбереження і створює резервну копію `.bak`, а вбудоване вікно конфліктів захищає базу від дублів рахунків або списання товару в мінус.
 
 **4. Чи потрібні спеціальні знання для запуску та налаштування?**
-Ні. Програма встановлюється за кілька секунд, не засмічує реєстр Windows і містить вбудовану довідку (`F1`) на 24 сторінки трьома мовами (UA / RU / EN) з покроковою інструкцією налаштування мережевої роботи.
+Ні. Програма встановлюється за кілька секунд, не використовує реєстр Windows (інсталятор створює лише запис для видалення) і містить вбудовану довідку (`F1`) на 24 сторінки трьома мовами (UA / RU / EN) з покроковою інструкцією налаштування мережевої роботи.
