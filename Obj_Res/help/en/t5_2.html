@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Deliveries / Fixed Assets</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Deliveries / Fixed Assets</h1>
+<p>The register of My Company's fixed assets (FA).</p>
+<h2>Header</h2>
+<ul>
+<li>Select the «My Company» who owns the FA and, if needed, the «Supplier»; the «Purchase:» switch - «VAT payer» / «excl. VAT».</li>
+<li>The «FA cost threshold» (default 20000,00) is the value from which property is considered a fixed asset. Next to it is the «FA Groups» table with the number of depreciation years for each group. These values are written to the database immediately when changed.</li>
+</ul>
+<h2>The «Enterprise Fixed Assets» table</h2>
+<ul>
+<li>Columns: FA name, FA group, Unit, Qty, Initial cost, Accumulated depreciation, Invoice No., Invoice date, Note. A new row is added with the «+» button.</li>
+<li>Objects are entered manually, without a link to purchases. Each gets a number like «ОС-00001».</li>
+<li>Saved rows are closed for editing. The state of an object can only be changed through dialogs: commissioning and write-off (liquidation); they are written to the database immediately.</li>
+</ul>
+<h2>Buttons and files</h2>
+<ul>
+<li>«Save FA» writes the new objects to the database; «Clear» clears the form without saving. Do not forget to press «Save FA» after adding rows.</li>
+<li>The «Supplier Docs» list holds documents for FA (right-click menu as on the «Purchases of Materials / Services» tab).</li>
+</ul>
+</body></html>

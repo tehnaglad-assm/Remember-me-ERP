@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблон Листа (без колонтитулів)</title>
+    <style>
+        /* ===== Глобальні стилі ===== */
+        @page {
+            size: A4 portrait;
+            margin: 9mm 9mm 12mm 9mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            background: #e6e6e6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.3;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 7mm 8mm 15mm 8mm;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* ===== Верхній колонтитул ===== */
+        .header-footer {
+            font-family: Arial, sans-serif;
+            font-size: 9pt;
+            color: #333;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .header-footer .company-name {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #000;
+            display: block;
+            text-align: center;
+        }
+        .header-footer .details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 8.5pt;
+            margin-top: 1px;
+            gap: 2px 12px;
+        }
+        .header-footer .details .field-small {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 3px;
+            display: inline-block;
+            font-size: 8.5pt;
+            min-height: 1.1em;
+            line-height: 1.1;
+            color: #1a3b5c;
+            font-family: Arial, sans-serif;
+            min-width: 60px;
+            text-align: left;
+        }
+        .header-footer .details .field-small::before {
+            content: attr(data-hash);
+            font-size: 5px;
+            color: #999;
+            display: block;
+            text-align: right;
+            line-height: 1;
+        }
+        .header-footer .details .label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* ===== Поля для введення ===== */
+        .field,
+        .field-text,
+        .field-number,
+        .field-date {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: inline-block;
+            min-width: 40px;
+            font-weight: normal;
+            color: #1a3b5c;
+            font-size: 11pt;
+            min-height: 1.1em;
+            line-height: 1.1;
+            vertical-align: middle;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-block,
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+            min-height: 1.2em;
+            font-size: 11pt;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-large {
+            min-height: 1.4em;
+        }
+
+        /* ===== Додаткові (необов'язкові) поля правої колонки =====
+           Якщо поле порожнє — воно повністю зникає, і наступне поле
+           піднімається вгору. Так поле "№ контракту" автоматично
+           опиняється під полем recipient-person, якщо копія і посада
+           не заповнені. */
+        .field-optional {
+            min-height: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            display: block;
+            line-height: 1.3;
+        }
+        .field-optional:empty {
+            display: none;
+        }
+        .copy-line {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Хештеги (видно тільки на екрані) */
+        .field::before, .field-block::before, .field-number::before, .field-date::before,
+        .field-text::before, .field-large::before,
+        .field-small::before {
+            content: attr(data-hash);
+            font-size: 6px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 0px;
+        }
+        /* Для необов'язкових полів хештег показуємо лише коли є контент */
+        .field-optional::before {
+            content: attr(data-hash);
+            font-size: 6px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 0px;
+        }
+
+        /* ===== Стилі для друку ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .page {
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                box-shadow: none;
+                margin: 0;
+                position: static;
+            }
+            .field::before, .field-block::before, .field-number::before, .field-date::before,
+            .field-text::before, .field-large::before,
+            .header-footer .details .field-small::before,
+            .field-small::before {
+                display: none;
+            }
+            .field, .field-block, .field-number, .field-date, .field-text, .field-large,
+            .header-footer .details .field-small,
+            .field-small {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            .body-text .field-large,
+            .subject-line .field-large,
+            .signature-row .field-text,
+            .signature-line .field-text {
+                border: none !important;
+                background: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                color: #000 !important;
+            }
+            .body-text .field-large {
+                text-indent: 3ch !important;
+                padding-left: 0 !important;
+            }
+            .instruction-block {
+                display: none;
+            }
+        }
+
+        /* ===== Стилі документа ===== */
+        .doc-block {
+            margin-bottom: 0.15em;
+        }
+
+        .letter-header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 4.8em;
+            margin-bottom: 0.3em;
+            border: none;
+        }
+        .letter-header-table td {
+            border: none;
+            padding: 4px 6px;
+            vertical-align: top;
+            font-size: 12pt;
+        }
+        .letter-header-table .left-col { width: 62%; }
+        .letter-header-table .right-col { width: 38%; }
+        .header-line { margin-bottom: 0.1em; }
+        .header-line .label {
+            font-weight: normal;
+            margin-right: 2px;
+        }
+        .header-line .field { min-width: 40px; }
+        .header-line .field-number { min-width: 40px; }
+        .header-line .field-date { min-width: 30px; }
+        .right-col .header-line { margin-bottom: 0.1em; }
+        .right-col .field-text { min-width: 100px; }
+
+        /* ===== ТЕМА ===== */
+        .subject-line {
+            font-weight: 700;
+            font-style: italic;
+            font-size: 12pt;
+            margin: 0.3em 0 2.6em 0;
+            width: 48%;
+            text-align: left;
+        }
+        .subject-line .field-large {
+            font-weight: 700;
+            font-style: italic;
+            font-size: 12pt;
+            border: 1px dashed #2c5f8a;
+            background-color: #f9f9f9;
+            padding: 0 4px;
+            display: inline-block;
+            width: 100%;
+            min-width: 100px;
+            min-height: 1.1em;
+            line-height: 1.1;
+            margin-left: 0;
+            padding-left: 0;
+            text-align: justify;
+            white-space: normal;
+            text-indent: 4ch;
+        }
+
+        /* ===== ОСНОВНИЙ ТЕКСТ ===== */
+        .body-text {
+            font-size: 12pt;
+            line-height: 1.4;
+            margin: 0.25em 0 0.4em 0;
+            text-align: justify;
+        }
+        .body-text .field-large {
+            font-size: 12pt;
+            line-height: 1.4;
+            min-height: 1.2em;
+            border: 1px dashed #2c5f8a;
+            background-color: #f9f9f9;
+            padding: 2px 4px;
+            padding-left: 0;
+            display: block;
+            text-indent: 3ch;
+            text-align: justify;
+            white-space: normal;
+            margin: 0 0 0.3em 0;
+        }
+
+        /* ===== ПІДПИС ===== */
+        .signature-block {
+            margin-top: 1em;
+            text-align: left;
+            font-size: 12pt;
+        }
+        .signature-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 0.1em;
+        }
+        .signature-line .label {
+            font-weight: normal;
+            font-size: 12pt;
+        }
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 0.1em;
+            flex-wrap: wrap;
+        }
+        .signature-row .signature-company {
+            text-align: left;
+            flex: 0 1 auto;
+            min-width: 150px;
+        }
+        .signature-row .signature-name {
+            text-align: right;
+            flex: 0 1 auto;
+            min-width: 180px;
+            font-weight: 600;
+        }
+        .signature-row .field-text {
+            min-width: 120px;
+            font-weight: normal;
+        }
+        .signature-row .field-text.name-field { font-weight: 600; }
+
+        /* ===== Інструкція (невидима при друці) ===== */
+        .instruction-block {
+            width: 100%;
+            margin: 16px 0 0 0;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            background: #f5f5f5;
+            font-size: 10px;
+            color: #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .instruction-block strong { font-size: 11px; }
+        .instruction-block ul {
+            margin: 4px 0 0 18px;
+            line-height: 1.5;
+            columns: 2;
+            column-gap: 24px;
+        }
+        .instruction-block code {
+            background: #e8e8e8;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 9px;
+        }
+        @media (max-width: 600px) {
+            .instruction-block ul { columns: 1; }
+            .letter-header-table td {
+                display: block;
+                width: 100% !important;
+            }
+            .subject-line { width: 100%; }
+            .signature-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .signature-row .signature-name {
+                text-align: left;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 1. ВЕРХНІЙ КОЛОНТИТУЛ -->
+    <div class="header-footer doc-block">
+        <div class="company-name">
+            <span class="field-small" data-hash="#company-full" id="company-full" style="font-weight:700; font-size:11pt; min-width:200px; border:1px dashed #2c5f8a; background:#f9f9f9; padding:0 4px; text-align:center;">Виконавець 1</span>
+        </div>
+        <div class="details">
+            <span>
+                <span class="label">EDRPOU code</span>
+                <span class="field-small" data-hash="#edrpou" id="edrpou" style="min-width:60px;">12345678</span>
+            </span>
+            <span>
+                <span class="label">address</span>
+                <span class="field-small" data-hash="#address" id="address" style="min-width:150px;">01001, м. Київ, вул. Хрещатик, 1, оф. 12</span>
+            </span>
+            <span>
+                <span class="label">IBAN</span>
+                <span class="field-small" data-hash="#account" id="account" style="min-width:120px;">UA213223130000026007233566001</span>
+            </span>
+            <span>
+                <span class="label">bank</span>
+                <span class="field-small" data-hash="#bank" id="bank" style="min-width:130px;">АТ КБ &quot;ПРИВАТБАНК&quot;</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 2. ШАПКА -->
+    <table class="letter-header-table doc-block">
+        <tr>
+            <td class="left-col">
+                <div class="header-line">
+                    <span class="label">OUT No</span>
+                    <span class="field field-number" data-hash="#out-number" id="out-number" style="min-width:50px;">4</span>
+                    <span class="label">«</span>
+                    <span class="field field-date" data-hash="#out-day" id="out-day" style="min-width:25px;">16</span>
+                    <span class="label">»</span>
+                    <span class="field field-date" data-hash="#out-month" id="out-month" style="min-width:50px;">October</span>
+                    <span class="field field-date" data-hash="#out-year" id="out-year" style="min-width:35px;">2026</span>
+                    <span class="label"></span>
+                </div>
+             </td>
+            <td class="right-col">
+                <div class="header-line">
+                    <span class="field field-text" data-hash="#recipient-position" id="recipient-position" style="min-width:120px;">adr1</span>
+                </div>
+                <div class="header-line">
+                    <span class="field field-text" data-hash="#recipient-company" id="recipient-company" style="min-width:150px;">org1</span>
+                </div>
+                <div class="header-line">
+                    <span class="field field-text" data-hash="#recipient-person" id="recipient-person" style="min-width:120px;">surname</span>
+                </div>
+
+                <!-- ====== ДОДАТКОВІ НЕОБОВ'ЯЗКОВІ ПОЛЯ ======
+                     Якщо поле порожнє — воно повністю зникає (див. CSS .field-optional:empty).
+                     Тому, коли копія і посада не заповнені, поле "№ контракту" автоматично
+                     піднімається під поле recipient-person. -->
+
+                <!-- Додаткове поле 1: найменування організації (копія листа) -->
+                <div class="header-line copy-line">
+                    <span class="field field-text field-optional"
+                          data-hash="#copy-company"
+                          id="copy-company"
+                          style="min-width:120px;">Copy: ФОП Василенко</span>
+                </div>
+
+                <!-- Додаткове поле 2: посада представника організації -->
+                <div class="header-line copy-line">
+                    <span class="field field-text field-optional"
+                          data-hash="#copy-position"
+                          id="copy-position"
+                          style="min-width:120px;">Генерал Варваровки</span>
+                </div>
+
+                <!-- Додаткове поле 3: № контракту / на лист -->
+                <div class="header-line copy-line">
+                    <span class="field field-text field-optional"
+                          data-hash="#copy-contract"
+                          id="copy-contract"
+                          style="min-width:120px;">Контракт №3141592654</span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 3. ТЕМА -->
+    <div class="subject-line doc-block">
+        <span class="field field-large" data-hash="#subject" id="subject" style="font-weight:700; font-style:italic; padding-left:0; text-align:justify;">Проверка связи english -2</span>
+    </div>
+
+    <!-- 4. ОСНОВНИЙ ТЕКСТ -->
+    <div class="body-text doc-block">
+        <span class="field field-large" data-hash="#body-text-1" id="body-text-1">Проверка работа с многострочным текстом, ввода дллллллллллллллллллллллллинных строк а также буду пробовать работать с различными шрифтами</span><span class="field field-large" data-hash="#body-text-2" id="body-text-2">&nbsp;</span><span class="field field-large" data-hash="#body-text-3" id="body-text-3"><i>Шрифт первый</i> - курсив</span><span class="field field-large" data-hash="#body-text-4" id="body-text-4">Шрифт второй - <b>Полужирный</b></span><span class="field field-large" data-hash="#body-text-5" id="body-text-5">Шрифт <b><i>третий - Полужирный</i></b> курсив hello</span>
+
+    </div>
+
+    <!-- 5. ПІДПИС -->
+    <div class="signature-block doc-block">
+        <div class="signature-line">
+            <span class="label">Best regards,</span>
+        </div>
+        <div class="signature-line">
+            <span class="field field-text" data-hash="#signature-position" id="signature-position" style="min-width:120px;">Бизнесмен</span>
+        </div>
+        <div class="signature-row">
+            <span class="signature-company">
+                <span class="field field-text" data-hash="#signature-company" id="signature-company" style="min-width:150px;">Виконавець 1</span>
+            </span>
+            <span class="signature-name">
+                <span class="field field-text name-field" data-hash="#signature-name" id="signature-name" style="min-width:180px; font-weight:600;">Еремеев ПАВЕЛ</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 6. ІНСТРУКЦІЯ -->
+
+</div>
+</body>
+</html>

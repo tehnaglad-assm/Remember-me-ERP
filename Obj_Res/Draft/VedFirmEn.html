@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>
+@page{size:A4 landscape;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:"Times New Roman",Times,serif;font-size:11pt;color:#000;margin:0;padding:12mm;background:#fff}
+.org{font-size:13pt;line-height:1.5}
+.org span.v{font-weight:600;margin-left:6px}
+.title{background:#bfbfbf;font-size:16pt;font-weight:700;padding:5px 0 5px 34px;margin:16px 0 14px;white-space:nowrap}
+.title .v{display:inline-block;min-width:110px;text-align:center;border-bottom:1px solid #000}
+.title .w{font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+table{border-collapse:collapse}
+td,th{border:1px solid #000;padding:3px 6px;font-size:10pt}
+th{font-weight:700;text-align:center}
+.info td,.info th{font-size:9.5pt;text-align:center}
+.info .num{text-align:right;font-weight:700;min-width:70px}
+.info .sub{text-align:center}
+.sum{margin-left:auto}
+.sum td{font-style:italic;font-weight:700;font-size:10.5pt;padding:4px 8px;border-style:dotted solid}
+.sum td.v{min-width:110px;text-align:right;font-style:normal;font-weight:400;border-style:solid;border-width:1px}
+.sum td.v.b{font-weight:700}
+.main{width:100%;margin-top:34px}
+.main th{background:#e7e7e7;font-weight:400;font-size:9.5pt}
+.main th.b{font-weight:700}
+.main td{height:26px;text-align:right}
+.main td.n{text-align:left}
+.main td.c{text-align:center}
+tr{page-break-inside:avoid;break-inside:avoid}
+</style>
+</head>
+<body>
+<div class="org">Organization name <span class="v" id="org-name"></span></div>
+<div class="org">Identification code <span class="v" id="org-code"></span></div>
+<div class="title">Payroll statement for <span class="v" id="period-month"></span> <span class="w">month</span> <span class="v" id="period-year" style="min-width:80px"></span> <span class="w">year</span></div>
+<div class="top">
+<table class="info">
+<tr><th colspan="2">Standard working time</th><th colspan="2">Min. USC base</th><th colspan="2">Tax benefit</th></tr>
+<tr><td class="num"><span id="norm-days">0</span></td><td>days</td><td class="sub">salary</td><td class="num"><span id="min-wage">0,00</span></td><td class="sub">salary threshold</td><td class="num"><span id="tax-limit">0,00</span></td></tr>
+<tr><td class="num"><span id="norm-hours">0</span></td><td>hours</td><td class="sub">USC</td><td class="num"><span id="min-esv">0,00</span></td><td class="sub">benefit</td><td class="num"><span id="tax-benefit">0,00</span></td></tr>
+<tr><td colspan="3" style="font-weight:700">subsistence minimum for able-bodied person</td><td class="num" colspan="1"><span id="living-min">0,00</span></td><td colspan="2" style="border:none"></td></tr>
+</table>
+<table class="sum">
+<tr><td>Personal income tax</td><td class="v"><span id="sum-pdfo">0,00</span></td></tr>
+<tr><td>War levy</td><td class="v"><span id="sum-war">0,00</span></td></tr>
+<tr><td>Unified social contribution</td><td class="v"><span id="sum-esv">0,00</span></td></tr>
+<tr><td>total taxes</td><td class="v b"><span id="sum-taxes">0,00</span></td></tr>
+<tr><td>net pay</td><td class="v"><span id="sum-net">0,00</span></td></tr>
+<tr><td>total</td><td class="v b"><span id="sum-total">0,00</span></td></tr>
+</table>
+</div>
+<table class="main">
+<tr>
+<th rowspan="3" style="width:19%">Full name - Workplace</th>
+<th colspan="2" rowspan="2">Worked</th>
+<th>Accrued by payment types</th>
+<th colspan="4">Withheld</th>
+<th rowspan="3" style="width:8%">Net amount payable per month</th>
+<th colspan="4" class="b">USC</th>
+</tr>
+<tr>
+<th rowspan="2">Salary</th>
+<th colspan="2">Personal income tax</th><th rowspan="2">War levy</th><th rowspan="2">Total withheld</th>
+<th>Salary</th><th colspan="3">USC accrued</th>
+</tr>
+<tr>
+<th style="width:3%">days</th><th style="width:3%">hrs</th>
+<th>benefit</th><th>Personal income tax</th>
+<th>Additionally accrued for USC</th><th>USC</th><th>additionally accrued USC</th><th>total</th>
+</tr>
+<!--emp-row-->
+<tr>
+<td class="n"><span id="emp-name"></span></td>
+<td class="c"><span id="worked-days"></span></td><td class="c"><span id="worked-hours"></span></td>
+<td><span id="accrued-salary">0,00</span></td>
+<td><span id="pdfo-benefit">0,00</span></td><td><span id="pdfo">0,00</span></td><td><span id="war-levy">0,00</span></td><td><span id="held-total">0,00</span></td>
+<td><span id="net-pay">0,00</span></td>
+<td><span id="esv-addfor">0,00</span></td><td><span id="esv">0,00</span></td><td><span id="esv-add">0,00</span></td><td><span id="esv-total">0,00</span></td>
+</tr>
+</table>
+</body>
+</html>

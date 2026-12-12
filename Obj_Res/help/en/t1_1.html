@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Counterparties / Customer</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Counterparties / Customer</h1>
+<p>The customer directory - the organisations you issue requests, quotes and invoices for. The tab has two parts: «View» and «Editing».</p>
+<h2>View</h2>
+<ul>
+<li>The table shows one row per customer: name, activity, related My Companies (several are listed in one cell separated by «; »), bank details, contact data, address for documents, notes and initiator.</li>
+<li>The «Name» drop-down list works as a filter: select an organisation and only it remains in the table.</li>
+<li>The table is read-only. To change data, go to «Editing».</li>
+</ul>
+<h2>Editing</h2>
+<ul>
+<li>The «Add» / «Edit» switch. In «Add» mode you enter a new organisation. In «Edit» mode select a customer in the list: its data and detail rows are loaded into the fields.</li>
+<li>The «Activity» field sets the tax system; the «VAT Payer» and «Disability» checkboxes depend on it (checkboxes not available for the chosen activity are disabled).</li>
+<li>Bank details are entered row by row. The «Edit» button opens the «Details» dialog with six fields: head of organisation, EDRPOU code, tax ID (IPN), legal and physical addresses, account and bank name; the «Accept» button closes the dialog. The «+» button adds a new row copying all fields of the previous one - handy for several accounts of one organisation.</li>
+<li>Phone, Email, Address for Docs and Notes can also be entered in several rows with the «+» button.</li>
+<li>In the «My Company» drop-down list (with check marks) tick My Companies the customer works with. This link is used on other tabs to offer «Customer - My Company» pairs. A check mark is not required for a customer.</li>
+<li>The «Apply» button validates and writes the data to the database; the «Clear» button clears the fields.</li>
+</ul>
+<h2>Required fields and rules</h2>
+<ul>
+<li>The name is required and must not repeat among customers (case-insensitive); the «Initiator» field is required; at least one details row is required, and all six dialog fields must be filled in every row.</li>
+<li>If you clear a details row that was already in the database, it is deleted; if documents refer to it, the program will not delete it and will tell you so (the other changes are saved).</li>
+<li>Deleting a counterparty itself is not provided - only adding and changing.</li>
+</ul>
+</body></html>

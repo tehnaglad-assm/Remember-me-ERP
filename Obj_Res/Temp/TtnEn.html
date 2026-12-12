@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consignment Note</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 10.5px;
+            background: #fff;
+            padding: 15px;
+        }
+        .ttn-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        /* По умолчанию все границы скрыты */
+        td, th {
+            border: none;
+            padding: 2px 4px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Границы только для таблиц ВІДОМОСТІ ПРО ВАНТАЖ и ВАНТАЖНО-РОЗВАНТАЖУВАЛЬНІ ОПЕРАЦІЇ */
+        .cargo-table td, .cargo-table th,
+        .operations-table td, .operations-table th {
+            border: 1px solid #000;
+        }
+
+        /* Убираем двойные рамки у вложенных таблиц */
+        .cargo-table, .operations-table {
+            border: 1px solid #000;
+            border-collapse: collapse;
+        }
+
+        /* Подчеркивания для строк, как в оригинале */
+        .underline-row td {
+            border-bottom: 1px solid #000;
+        }
+        .underline-thick td {
+            border-bottom: 2px solid #000;
+        }
+        .top-border td {
+            border-top: 1px solid #000;
+        }
+
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .left { text-align: left; }
+        .bold { font-weight: 700; }
+        .small { font-size: 9px; }
+
+        /* Поля для ввода данных */
+        .field {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            min-height: 18px;
+            display: inline-block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+        }
+        .field-number {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            font-weight: bold;
+            color: #004080;
+        }
+        .field-amount {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            font-weight: bold;
+            color: #004080;
+            text-align: right;
+        }
+        .field-date {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            font-weight: bold;
+        }
+        .field-text {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+        }
+        .field-address {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+        }
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            min-height: 20px;
+            width: 100%;
+            display: inline-block;
+        }
+        /* Поле автопідсумку */
+        .field-autosum {
+            background-color: #eaf3ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 3px;
+            font-weight: bold;
+            color: #004080;
+            text-align: right;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Номер и дата в одной строке по центру */
+        .doc-number-date {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px 4px;
+            padding: 2px 0;
+        }
+        .doc-number-date .field {
+            width: auto;
+            min-width: 50px;
+            display: inline-block;
+        }
+        .doc-number-date .field-number {
+            min-width: 50px;
+        }
+        .doc-number-date .field-date {
+            min-width: 60px;
+        }
+        .doc-number-date .label {
+            font-weight: bold;
+            margin-right: 2px;
+        }
+
+        /* Хештеги для полей ввода */
+        .field::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-number::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-amount::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-date::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-text::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-address::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-large::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+        .field-autosum::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        /* Стилі для блоку інструкції (видимий тільки на екрані) */
+        .instruction-block {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: #f5f5f5;
+            font-size: 11px;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        /* ========== СТИЛІ ДЛЯ ДРУКУ ========== */
+        @media print {
+            /* Ховаємо хештеги */
+            .field::before,
+            .field-number::before,
+            .field-amount::before,
+            .field-date::before,
+            .field-text::before,
+            .field-address::before,
+            .field-large::before,
+            .field-autosum::before {
+                display: none;
+            }
+            /* Робимо границі полів тонкими/нейтральними */
+            .field, .field-number, .field-amount, .field-date, .field-text, .field-address, .field-large, .field-autosum {
+                border: 1px solid #ccc;
+                background: #fff;
+            }
+            /* Ховаємо блок інструкції для розробника */
+            .instruction-block {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="ttn-wrapper">
+
+<table>
+    <!-- ========== ШАПКА ========== -->
+    <tr>
+        <td colspan="11" class="right bold">Appendix 7</td>
+    </tr>
+    <tr>
+        <td colspan="11" class="right">to the Rules for the Carriage of Goods by Road in Ukraine</td>
+    </tr>
+    <tr>
+        <td colspan="11" class="right">(Clause 11.1, Chapter 11)</td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+    <tr>
+        <td colspan="11" class="center bold" style="font-size: 14px;">Consignment Note</td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- НОМЕР И ДАТА ПО ЦЕНТРУ -->
+    <tr>
+        <td colspan="11" class="center bold">
+            <div class="doc-number-date">
+                <span class="label">№</span>
+                <span class="field field-number" data-hash="#ttn-number" id="doc-number">Р41</span>
+                <span class="field field-date" data-hash="#ttn-day" id="doc-day">11</span>
+                <span class="field field-date" data-hash="#ttn-month" id="doc-month">серпня</span>
+                <span class="field field-date" data-hash="#ttn-year" id="doc-year">2026</span>
+                <span class="label">year</span>
+            </div>
+        </td>
+    </tr>
+
+    <!-- Місце складання + Форма № 1-ТН -->
+    <tr>
+        <td colspan="4" class="bold">&nbsp;</td>
+        <td colspan="5"><span class="field field-address" data-hash="#place-issue" id="place-of-issue">&nbsp;</span></td> 
+        <td colspan="2" class="center">Form No. 1-TN</td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Автомобіль, Причіп/напівпричіп, Вид перевезень -->
+    <tr>
+        <td colspan="3" class="center bold">Vehicle</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3" class="center bold">Trailer/Semi-trailer</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3" class="center bold">Type of Transportation</td>
+    </tr>
+    <tr>
+        <td colspan="3" class="center small">(Make, Model, Type, Registration Number)</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3" class="center small">(Make, Model, Type, Registration Number)</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3"><span class="field field-text" data-hash="#transport-type" id="type-of-transport">&nbsp;</span></td>
+    </tr>
+    <tr>
+        <td colspan="3"><span class="field field-text" data-hash="#vehicle-info" id="vehicle-info">Renault Magnum, АА 1234 ВЕ</span></td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3"><span class="field field-text" data-hash="#trailer-info" id="trailer-info">Krone, ВВ 5678 КМ</span></td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="3"><span class="field field-text" data-hash="#transport-kind" id="transport-type2">Road Transport</span></td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Місце де зберігається автомобіль* -->
+    <tr>
+        <td colspan="3">Vehicle Storage Location*</td>
+        <td colspan="8"><span class="field field-address" data-hash="#parking-place" id="parking-place">м. Київ, вул. Транспортна, 5</span></td>
+    </tr>
+    <tr>
+        <td colspan="3">&nbsp;</td>
+        <td colspan="8" class="small">(Address of the motor carrier, its structural unit or branch where the vehicle is stored)</td>
+    </tr>
+
+    <!-- Автомобільний перевізник та Водій -->
+    <tr>
+        <td colspan="3" class="center bold">Motor Carrier</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7" class="center bold">Driver</td>
+    </tr>
+    <tr>
+        <td colspan="3" class="small">
+            <span class="field field-large" data-hash="#carrier-data" id="carrier-data">ТОВ "Автотранс", код 12345678</span>
+        </td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7" class="small">
+            <span class="field field-large" data-hash="#driver-data" id="driver-data">Петренко Петро Петрович, вод. посв. АА 987654</span>
+        </td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Вантажовідправник та Вантажоодержувач -->
+    <tr>
+        <td colspan="3" class="center bold">Consignor</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7" class="center bold">Consignee</td>
+    </tr>
+    <tr>
+        <td colspan="3"><span class="field field-large" data-hash="#sender-data" id="sender-data">ТОВАРИСТВО </span></td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7"><span class="field field-large" data-hash="#receiver-data" id="receiver-data">ТОВ ТВК </span></td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Пункт навантаження та розвантаження -->
+    <tr>
+        <td colspan="3" class="center bold">Loading Point</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7" class="center bold">Unloading Point</td>
+    </tr>
+    <tr>
+        <td colspan="3"><span class="field field-address" data-hash="#loading-point" id="loading-point">вул.</span></td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="7"><span class="field field-address" data-hash="#unloading-point" id="unloading-point">вул. </span></td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- кількість місць, маса, отримав водій -->
+    <tr>
+        <td colspan="2">Number of Packages</td>
+        <td><span class="field field-number" data-hash="#places-count" id="places-count">один</span></td>
+        <td>&nbsp;</td>
+        <td colspan="2">, Gross Weight, t</td>
+        <td><span class="field field-number" data-hash="#gross-weight" id="gross-weight">2.5</span></td>
+        <td colspan="4">, Received by the Driver/Freight Forwarder</td>
+    </tr>
+    <tr>
+        <td colspan="2">&nbsp;</td>
+        <td class="small">(In words)</td>
+        <td>&nbsp;</td>
+        <td colspan="2" class="small">(In words)</td>
+        <td>&nbsp;</td>
+        <td colspan="4" class="small">
+            <span class="field field-large" data-hash="#driver-received" id="driver-received">Іваненко І.І., підпис</span>
+        </td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Відомості про транспортний засіб -->
+    <tr>
+        <td colspan="11" class="center bold">Vehicle Information<br>(Vehicle/Road Train/Combined Transport Vehicle)</td>
+    </tr>
+    <tr>
+        <td class="small">(Length, m)</td>
+        <td colspan="2"><span class="field field-number" data-hash="#length" id="length">13.6</span></td>
+        <td class="small">(Width, m)</td>
+        <td colspan="2"><span class="field field-number" data-hash="#width" id="width">2.45</span></td>
+        <td class="small">(Height, m)</td>
+        <td colspan="2"><span class="field field-number" data-hash="#height" id="height">2.7</span></td>
+        <td colspan="2" class="small">(Total Weight/Gross Vehicle Weight with Load, t)<br><span class="field field-number" data-hash="#total-weight" id="total-weight">18.5</span></td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Усього відпущено на загальну суму -->
+    <tr>
+        <td colspan="2">Total Goods Dispatched for the Amount of</td>
+        <td colspan="4"><span class="field field-amount" data-hash="#total-amount-words" id="total-amount-words">Тридцять три тисячі шістсот гривень 00 копійок</span></td>
+        <td>&nbsp;</td>
+        <td colspan="2">, Including VAT</td>
+        <td colspan="2"><span class="field field-amount" data-hash="#vat-amount" id="vat-amount">5 600,00 грн</span></td>
+    </tr>
+    <tr>
+        <td colspan="2">&nbsp;</td>
+        <td colspan="4" class="small">(In Words, Including VAT)</td>
+        <td>&nbsp;</td>
+        <td colspan="2">&nbsp;</td>
+        <td colspan="2">&nbsp;</td>
+    </tr>
+
+    <!-- Супровідні документи на вантаж -->
+    <tr>
+        <td colspan="2">Accompanying Documents for the Cargo</td>
+        <td colspan="9"><span class="field field-text" data-hash="#accompanying-docs" id="accompanying-docs">Видаткова накладна № 41 від 11.08.2026</span></td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- ============================================================ -->
+    <!-- ========== ВІДОМОСТІ ПРО ВАНТАЖ (с границами) ============== -->
+    <!-- ============================================================ -->
+    <tr>
+        <td colspan="11" class="center bold">CARGO DETAILS</td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Таблица с границами (9 колонок) -->
+    <tr>
+        <td colspan="11" style="padding:0;">
+            <table class="cargo-table" style="width:100%; border-collapse:collapse; border:1px solid #000;">
+                <!-- Заголовки -->
+                <tr>
+                    <td class="center bold small" style="width:4%; border:1px solid #000; padding:2px 4px;">No.</td>
+                    <td class="center bold small" style="width:30%; border:1px solid #000; padding:2px 4px;">Description of Goods (Container Number); for the Carriage of Dangerous Goods: Hazard Class to Which the Goods Are Assigned</td>
+                    <td class="center bold small" style="width:8%; border:1px solid #000; padding:2px 4px;">Unit of Measurement</td>
+                    <td class="center bold small" style="width:8%; border:1px solid #000; padding:2px 4px;">Number of Packages</td>
+                    <td class="center bold small" style="width:10%; border:1px solid #000; padding:2px 4px;">Unit Price Excluding VAT</td>
+                    <td class="center bold small" style="width:10%; border:1px solid #000; padding:2px 4px;">Total Amount Including VAT</td>
+                    <td class="center bold small" style="width:10%; border:1px solid #000; padding:2px 4px;">Type of Packaging</td>
+                    <td class="center bold small" style="width:12%; border:1px solid #000; padding:2px 4px;">Documents Accompanying the Cargo</td>
+                    <td class="center bold small" style="width:8%; border:1px solid #000; padding:2px 4px;">Gross Weight, t</td>
+                </tr>
+                <!-- Номера колонок -->
+                <tr>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">1</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">2</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">3</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">4</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">5</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">6</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">7</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">8</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">9</td>
+                </tr>
+                <!-- Товар 1 -->
+                <tr class="cargo-row">
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#cargo-item-1" id="cargo-item-1">1</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#cargo-name-1" id="cargo-name-1">Комплект Лантера LA100.011.8</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#cargo-unit-1" id="cargo-unit-1">шт</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#cargo-qty-1" id="cargo-qty-1">1</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-amount" data-hash="#cargo-price-1" id="cargo-price-1">28000</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-amount" data-hash="#cargo-sum-1" id="cargo-sum-1">33600</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#cargo-packaging-1" id="cargo-packaging-1">коробка</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#cargo-docs-1" id="cargo-docs-1">паспорт виробу</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#cargo-gross-1" id="cargo-gross-1">2.0</span></td>
+                </tr>
+                <!-- Товар 2 -->
+
+                <!-- Итого: поле автосуммы добавлено в 9-ю колонку (Маса брутто, т) -->
+                <tr>
+                    <td colspan="3" class="right bold" style="border:1px solid #000; padding:2px 4px;">Total:</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#total-qty" id="total-qty">11</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;">&nbsp;</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;"><span class="field field-amount" data-hash="#total-sum" id="total-sum">35400</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;">&nbsp;</td>
+                    <td style="border:1px solid #000; padding:2px 4px;">&nbsp;</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;"><span class="field-autosum" data-hash="#total-gross" id="total-gross">2.5</span></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- Здав і Прийняв (подчеркивания как в оригинале) -->
+    <tr class="underline-row">
+        <td colspan="5" class="center bold">Handed Over by (Person Responsible on Behalf of the Consignor)</td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="5" class="center bold">Received by (Person Responsible on Behalf of the Consignee)</td>
+    </tr>
+    <tr>
+        <td colspan="5" class="small">
+            <span class="field field-large" data-hash="#sender-signature" id="sender-signature">Директор, Сидоренко С.С., підпис</span>
+        </td>
+        <td colspan="1">&nbsp;</td>
+        <td colspan="5" class="small">
+            <span class="field field-large" data-hash="#receiver-signature" id="receiver-signature">Начальник складу, Коваленко К.К., підпис</span>
+        </td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <!-- ============================================================ -->
+    <!-- ========== ВАНТАЖНО-РОЗВАНТАЖУВАЛЬНІ ОПЕРАЦІЇ (с границами) == -->
+    <!-- ============================================================ -->
+    <tr>
+        <td colspan="11" class="center bold">LOADING AND UNLOADING OPERATIONS</td>
+    </tr>
+    <tr><td colspan="11">&nbsp;</td></tr>
+
+    <tr>
+        <td colspan="11" style="padding:0;">
+            <table class="operations-table" style="width:100%; border-collapse:collapse; border:1px solid #000;">
+                <tr>
+                    <td class="center bold" style="border:1px solid #000; padding:2px 4px;">Operation</td>
+                    <td class="center bold" style="border:1px solid #000; padding:2px 4px;">Gross Weight, t</td>
+                    <td colspan="3" class="center bold" style="border:1px solid #000; padding:2px 4px;">Time (HH:MM)</td>
+                    <td colspan="6" class="center bold" style="border:1px solid #000; padding:2px 4px;">Signature of the Responsible Person</td>
+                </tr>
+                <tr>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">1</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">2</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">Arrival</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">Departure</td>
+                    <td class="center" style="border:1px solid #000; padding:2px 4px;">Downtime</td>
+                    <td colspan="6" class="center" style="border:1px solid #000; padding:2px 4px;">6</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #000; padding:2px 4px;">Loading</td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#loading-weight" id="loading-weight">2.5</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#loading-arrival" id="loading-arrival">09:30</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#loading-departure" id="loading-departure">10:15</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#loading-downtime" id="loading-downtime">&nbsp;</span></td>
+                    <td colspan="6" style="border:1px solid #000; padding:2px 4px;"><span class="field field-large" data-hash="#loading-signature" id="loading-signature">Responsible Person, Signature</span></td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #000; padding:2px 4px;">Unloading</td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-number" data-hash="#unloading-weight" id="unloading-weight">2.5</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#unloading-arrival" id="unloading-arrival">14:20</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#unloading-departure" id="unloading-departure">15:05</span></td>
+                    <td style="border:1px solid #000; padding:2px 4px;"><span class="field field-text" data-hash="#unloading-downtime" id="unloading-downtime">&nbsp;</span></td>
+                    <td colspan="6" style="border:1px solid #000; padding:2px 4px;"><span class="field field-large" data-hash="#unloading-signature" id="unloading-signature">Responsible Person, Signature</span></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+</table>
+
+<!-- ============================================================ -->
+<!-- ========== ІНСТРУКЦІЯ ДЛЯ РОЗРОБНИКА ======================= -->
+<!-- ============================================================ -->
+<!-- Пояснення для розробника (не відображається при друці) -->
+
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Requests / New Request</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Requests / New Request</h1>
+<p>Entering a new request: who ordered, what and in what quantity. The request is written to the database with the «Save Request» button.</p>
+<h2>Request header</h2>
+<ul>
+<li>Select the «Customer» from the list, then the «Initiator» (the list depends on the customer) and the «My Company» (from those linked to the customer). If the lists are empty, fill in the «Counterparties» tab first.</li>
+<li>The «Request Date» is entered as DD.MM.YYYY or picked in the calendar.</li>
+<li>Numbering: «No. - Automatic» - the program assigns the next number itself (numbering is continuous within a year); «No. - from Customer» - type the customer's number manually.</li>
+<li>The «Order name marker» field is a short name of the order; it is shown on the «View Requests» tab.</li>
+</ul>
+<h2>Request items</h2>
+<ul>
+<li>In the «Request Information» table enter row by row: Item, Unit, Qty, Notes. A new row is added with the «+» button and by scrolling; the number of items is not limited.</li>
+<li>Completely empty rows are not saved.</li>
+</ul>
+<h2>Request files</h2>
+<ul>
+<li>Three file lists: «Created files» (documents created by the program), «Drawings» and «Contracts and Specifications». The right mouse button opens a menu: «Open», «Open in Excel», «Open in Word», «Copy file», «Copy file to folder...», «Delete», «Paste file» (add a file to the list). In the «Drawings» and «Contracts and Specifications» lists you can also create folders and rename.</li>
+<li>The field above a list selects files by part of the name.</li>
+</ul>
+<h2>Buttons</h2>
+<ul>
+<li>«Save Request» validates the entered data and writes the request to the database.</li>
+<li>«Export to file» creates the html document «New Request» in the New_Request folder (name: &lt;Customer&gt;_&lt;Request No.&gt;_&lt;Date&gt;.html; with automatic numbering the word «Auto» replaces the number) and opens it in the browser.</li>
+</ul>
+</body></html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Proposal</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 15mm 12mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            background: #e6e6e6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .proposal-wrapper {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 15mm 12mm;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+        td, th {
+            border: none;
+            padding: 2px 4px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .left { text-align: left; }
+        .bold { font-weight: 700; }
+        .small { font-size: 9px; }
+
+        /* Поля для ввода данных */
+        .field {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: inline-block;
+            min-width: 50px;
+            font-weight: normal;
+            color: #1a3b5c;
+            font-size: 11px;
+            min-height: 18px;
+            vertical-align: top;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-block {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+            min-height: 18px;
+            font-size: 11px;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-number {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            color: #004080;
+            display: inline-block;
+            min-width: 30px;
+            max-width: 100%;
+            font-size: 11px;
+            min-height: 18px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-align: center;
+        }
+        .field-amount {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            color: #004080;
+            text-align: right;
+            display: inline-block;
+            min-width: 60px;
+            font-size: 11px;
+            min-height: 18px;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-date {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 35px;
+            font-size: 11px;
+            min-height: 18px;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-text {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: inline-block;
+            min-width: 60px;
+            font-size: 11px;
+            min-height: 18px;
+            vertical-align: top;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: block;
+            width: 100%;
+            min-height: 18px;
+            font-size: 11px;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Хештеги для полей ввода */
+        .field::before, .field-block::before, .field-number::before, .field-amount::before,
+        .field-date::before, .field-text::before, .field-large::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        /* ===== СТИЛІ ДЛЯ ДРУКУ ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .proposal-wrapper {
+                width: 100%;
+                min-height: auto;
+                padding: 15mm 12mm;
+                box-shadow: none;
+                margin: 0;
+            }
+            /* Ховаємо хештеги */
+            .field::before, .field-block::before, .field-number::before, .field-amount::before,
+            .field-date::before, .field-text::before, .field-large::before {
+                display: none;
+            }
+            /* Робимо границі та фон полів невидимими при друці */
+            .field, .field-block, .field-number, .field-amount, .field-date, .field-text, .field-large {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            /* Прибираємо рамки та фон у полів всередині таблиці товарів */
+            .items-table .field,
+            .items-table .field-block,
+            .items-table .field-number,
+            .items-table .field-amount,
+            .items-table .field-text,
+            .items-table .field-date,
+            .items-table .field-large {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            /* Прибираємо рамки та фон у полів в умовах постачання */
+            .delivery-conditions .field-large {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            /* Блок інструкції – приховати */
+            .instruction-block {
+                display: none !important;
+            }
+        }
+
+        /* Шапка з даними постачальника */
+        .supplier-header {
+            font-size: 10px;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #000;
+        }
+        .supplier-header .field-large {
+            font-size: 10px;
+            min-height: 14px;
+            padding: 1px 3px;
+        }
+
+        /* Інформація про замовника та договір */
+        .info-block {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0 8px 0;
+            font-size: 11px;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+        }
+        .info-block .info-item {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .info-block .label {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Заголовок */
+        .proposal-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 10px 0 12px 0;
+        }
+
+        /* Таблиця товарів */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #000;
+            margin: 8px 0;
+            table-layout: fixed;
+        }
+        .items-table td, .items-table th {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            font-size: 11px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            vertical-align: middle;
+        }
+        .items-table .header td, .items-table .header th {
+            background: #f0f0f0;
+            font-weight: 700;
+            text-align: center;
+        }
+        .items-table .col-num {
+            width: 6%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-name {
+            width: 30%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-delivery {
+            width: 14%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-unit {
+            width: 12%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-qty {
+            width: 9%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-price {
+            width: 14%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-sum {
+            width: 15%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Підсумки */
+        .totals-table {
+            width: 100%;
+            margin: 4px 0;
+            border-collapse: collapse;
+        }
+        .totals-table td {
+            padding: 2px 4px;
+            border: none;
+        }
+        .totals-table .label-total {
+            text-align: right;
+            font-weight: 700;
+            width: 85%;
+            padding-right: 8px;
+        }
+        .totals-table .value-total {
+            text-align: right;
+            width: 15%;
+            font-weight: 700;
+        }
+
+        /* Умови постачання */
+        .delivery-conditions {
+            margin-top: 12px;
+            font-size: 11px;
+        }
+        .delivery-conditions .label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .delivery-conditions .field-large {
+            min-height: 30px;
+            border: 1px dashed #2c5f8a;
+            padding: 4px 6px;
+            background-color: #f9f9f9;
+            font-size: 11px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            width: 100%;
+        }
+        .delivery-conditions .field-large::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        /* ===== Підписи ===== */
+        .signatures {
+            margin-top: 0.05em;
+        }
+        .sig-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin: 0.02em 0;
+        }
+        .sig-line .label {
+            font-size: 10pt;
+        }
+        .sig-line .field {
+            min-width: 100px;
+        }
+        /* Статичні підкреслення */
+        .static-underline {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 320px;
+            height: 1em;
+            vertical-align: baseline;
+        }
+        .static-underline-short {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 180px;
+            height: 1em;
+            vertical-align: baseline;
+        }
+        .certify-note {
+            font-size: 9pt;
+            color: #333;
+            margin-left: 6px;
+        }
+        .sig-stamp {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .sig-stamp .stamp-place {
+            display: inline-block;
+            width: 100px;
+            height: 22px;
+            border: 1.5px dashed #666;
+            border-radius: 4px;
+            margin-left: 4px;
+            background: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9pt;
+            color: #888;
+        }
+        /* ===== Відступи для строк Керівник/Головний бухгалтер ===== */
+        .sig-line-indent {
+            margin-top: 0.9em;      /* відступ вниз на одну строку */
+        }
+        /* ===== Відступ для строки "Підпис" ===== */
+        .sig-line-signature {
+            margin-top: 0.9em;      /* відступ вниз на одну строку від таблиці */
+        }
+
+        /* Блок інструкції */
+        .instruction-block {
+            width: 100%;
+            margin: 25px 0 0 0;
+            border: 1px solid #ccc;
+            padding: 12px 16px;
+            background: #f5f5f5;
+            font-size: 11px;
+            color: #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .instruction-block strong {
+            font-size: 12px;
+        }
+        .instruction-block ul {
+            margin: 6px 0 0 20px;
+            line-height: 1.6;
+            columns: 2;
+            column-gap: 30px;
+        }
+        .instruction-block code {
+            background: #e8e8e8;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+        @media (max-width: 600px) {
+            .instruction-block ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="proposal-wrapper">
+
+    <!-- ============================================ -->
+    <!-- ШАПКА З ДАНИМИ ПОСТАЧАЛЬНИКА -->
+    <!-- ============================================ -->
+    <div class="supplier-header">
+        <span class="field field-large" data-hash="#supplier-full" id="supplier-full">
+            ТОВАРИСТВО З ОБМЕЖЕНОЮ ВІДПОВІДАЛЬНІСТЮ 
+            п/р 
+            вул. ,
+            код 
+        </span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ІНФОРМАЦІЯ ПРО ЗАМОВНИКА ТА ДОГОВІР -->
+    <!-- ============================================ -->
+    <div class="info-block">
+        <div class="info-item">
+            <span class="label">Customer:</span>
+            <span class="field field-text" data-hash="#customer" id="customer">ПСП </span>
+        </div>
+        <div class="info-item">
+            <span class="label">Request No:</span>
+            <span class="field field-text" data-hash="#request-number" id="request-number">№ 000065440</span>
+        </div>
+        <div class="info-item">
+            <span class="label">from</span>
+            <span class="field field-date" data-hash="#request-date" id="request-date">27 квітня 2026</span>
+        </div>
+
+    <div class="info-block" style="margin-top:-2px;">
+        <div class="info-item">
+            <span class="label">Contract:</span>
+            <span class="field field-text" data-hash="#contract" id="contract">Договір Поставки</span>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ЗАГОЛОВОК КОМЕРЦІЙНОЇ ПРОПОЗИЦІЇ -->
+    <!-- ============================================ -->
+    <div class="proposal-title">
+        Commercial Proposal No. <span class="field field-number" data-hash="#proposal-number" id="proposal-number"></span>
+        from <span class="field field-date" data-hash="#proposal-day" id="proposal-day">05.вересня.2026</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ТАБЛИЦЯ ТОВАРІВ -->
+    <!-- ============================================ -->
+    <table class="items-table">
+        <tr class="header">
+            <td class="col-num">№</td>
+            <td class="col-name">Name of goods/services</td>
+            <td class="col-delivery">Estimated delivery time, days</td>
+            <td class="col-unit">Unit</td>
+            <td class="col-qty">Qty.</td>
+            <td class="col-price">Price excl. VAT</td>
+            <td class="col-sum">Amount excl. VAT</td>
+        </tr>
+        <!-- Товар 1 -->
+        <tr class="item-row">
+            <td class="col-num"><span class="field field-number" data-hash="#item-number-1" id="item-number-1">1</span></td>
+            <td class="col-name"><span class="field field-block" data-hash="#item-name-1" id="item-name-1">Втулка замка транспортера 20x12x 11.5 мм ТУК POMAC; GUARESI</span></td>
+            <td class="col-delivery"><span class="field field-text" data-hash="#item-delivery-1" id="item-delivery-1">5-7 днів</span></td>
+            <td class="col-unit"><span class="field field-text" data-hash="#item-unit-1" id="item-unit-1">шт</span></td>
+            <td class="col-qty"><span class="field field-number" data-hash="#item-qty-1" id="item-qty-1">1400</span></td>
+            <td class="col-price"><span class="field field-amount" data-hash="#item-price-1" id="item-price-1">41,00</span></td>
+            <td class="col-sum"><span class="field field-amount" data-hash="#item-sum-1" id="item-sum-1">57400,00</span></td>
+        </tr>
+        <!-- Товар 2 -->
+    </table>
+
+    <!-- ============================================ -->
+    <!-- ПІДСУМКИ -->
+    <!-- ============================================ -->
+    <table class="totals-table">
+        <tr>
+            <td class="label-total">Total excl. VAT:</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#total-without-vat" id="total-without-vat">86 100,00</span></td>
+        </tr>
+        <tr>
+            <td class="label-total">VAT (20%):</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#vat-amount" id="vat-amount">17 220,00</span></td>
+        </tr>
+        <tr>
+            <td class="label-total">Total including VAT:</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#total-with-vat" id="total-with-vat">103 320,00</span></td>
+        </tr>
+    </table>
+
+    <!-- ============================================ -->
+    <!-- УМОВИ ПОСТАЧАННЯ -->
+    <!-- ============================================ -->
+    <div class="delivery-conditions">
+        <div class="label">
+            <p>&ensp;</p>
+            <p>&ensp;</P>
+        </div>
+        <div class="sig-line sig-line-indent">
+            <span class="label">Head of the enterprise_________________</span>
+            <span class="field field-text" data-hash="#manager-name" id="manager-name" style="min-width:180px; text-align:right; font-weight:600;"></span>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ІНСТРУКЦІЯ ДЛЯ РОЗРОБНИКА -->
+    <!-- ============================================ -->
+
+</div>
+</body>
+</html>

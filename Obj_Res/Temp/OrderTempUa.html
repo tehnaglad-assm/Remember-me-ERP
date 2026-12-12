@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шаблон Наказу (для автоматичного заповнення)</title>
+    <style>
+        /* ===== Глобальні стилі (повністю ідентичні до шаблона листа) ===== */
+        @page {
+            size: A4 portrait;
+            margin: 9mm 9mm 8mm 9mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            background: #e6e6e6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.3;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 7mm 8mm 6mm 8mm;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* ===== Верхній колонтитул – все по центру (як у листі) ===== */
+        .header-footer {
+            font-family: Arial, sans-serif;
+            font-size: 9pt;
+            color: #333;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .header-footer .company-name {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #000;
+            display: block;
+            text-align: center;
+        }
+        .header-footer .details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 8.5pt;
+            margin-top: 1px;
+            gap: 2px 12px;
+        }
+        .header-footer .details .field-small {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 3px;
+            display: inline-block;
+            font-size: 8.5pt;
+            min-height: 1.1em;
+            line-height: 1.1;
+            color: #1a3b5c;
+            font-family: Arial, sans-serif;
+            min-width: 60px;
+            text-align: left;
+        }
+        .header-footer .details .field-small::before {
+            content: attr(data-hash);
+            font-size: 5px;
+            color: #999;
+            display: block;
+            text-align: right;
+            line-height: 1;
+        }
+        .header-footer .details .label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* ===== Поля для введення ===== */
+        .field,
+        .field-text,
+        .field-number,
+        .field-date {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: inline-block;
+            min-width: 40px;
+            font-weight: normal;
+            color: #1a3b5c;
+            font-size: 11pt;
+            min-height: 1.1em;
+            line-height: 1.1;
+            vertical-align: middle;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-block,
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+            min-height: 1.2em;
+            font-size: 11pt;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-large {
+            min-height: 1.4em;
+        }
+
+        /* Хештеги (видно тільки на екрані) */
+        .field::before, .field-block::before, .field-number::before, .field-date::before,
+        .field-text::before, .field-large::before,
+        .field-small::before {
+            content: attr(data-hash);
+            font-size: 6px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 0px;
+        }
+
+        /* ===== Стилі для друку ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .page {
+                width: 100%;
+                min-height: auto;
+                padding: 7mm 8mm 6mm 8mm;
+                box-shadow: none;
+                margin: 0;
+            }
+            /* Ховаємо хештеги */
+            .field::before, .field-block::before, .field-number::before, .field-date::before,
+            .field-text::before, .field-large::before,
+            .header-footer .details .field-small::before,
+            .field-small::before {
+                display: none;
+            }
+            /* Робимо границі та фон полів невидимими при друці */
+            .field, .field-block, .field-number, .field-date, .field-text, .field-large,
+            .header-footer .details .field-small,
+            .field-small {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            /* Прибираємо рамки у полів всередині загального блоку з темою та текстом */
+            .order-subject .field-large,
+            .order-text .field-large,
+            .order-point .field-large,
+            .order-point .field-text {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            .instruction-block {
+                display: none;
+            }
+            .footer {
+                display: none;
+            }
+        }
+
+        /* ===== Стилі документа ===== */
+        .doc-block {
+            margin-bottom: 0.15em;
+        }
+
+        /* ===== Заголовок наказу – опущено на 6 рядків ===== */
+        .order-header {
+            text-align: center;
+            font-weight: 700;
+            font-size: 16pt;
+            margin-top: 6em;
+            margin-bottom: 0.1em;
+        }
+        .order-header .field-number {
+            font-size: 16pt;
+            font-weight: 700;
+            min-width: 60px;
+        }
+
+        /* ===== Місто (зліва) та дата (справа) ===== */
+        .order-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 12pt;
+            margin: 0.1em 0 0.3em 0;
+        }
+        .order-meta .city-group {
+            text-align: left;
+        }
+        .order-meta .date-group {
+            text-align: right;
+        }
+        .order-meta .field-text {
+            min-width: 60px;
+        }
+        .order-meta .field-date {
+            min-width: 30px;
+        }
+
+        /* ===== ТЕМА – явне вирівнювання по лівому краю ===== */
+        .order-subject {
+            font-weight: 700;
+            font-size: 12pt;
+            margin: 0.3em 0 0.2em 0;
+            text-align: left;
+        }
+        .order-subject .field-large {
+            font-weight: 700;
+            font-size: 12pt;
+            border: 1px dashed #2c5f8a;
+            background-color: #f9f9f9;
+            padding: 0 4px;
+            display: block;
+            width: 100%;
+            min-height: 1.2em;
+            line-height: 1.2;
+            text-align: left;
+            margin-left: 0;
+            text-indent: 0;
+            padding-left: 0;
+        }
+
+        /* ===== Основний текст ===== */
+        .order-text {
+            font-size: 12pt;
+            line-height: 1.4;
+            margin: 0.25em 0 0.4em 0;
+            text-align: justify;
+        }
+        .order-text .field-large {
+            font-size: 12pt;
+            line-height: 1.4;
+            min-height: 1.6em;
+            border: 1px dashed #2c5f8a;
+            background-color: #f9f9f9;
+            padding: 2px 4px;
+            text-indent: 0;
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+
+        /* ===== Блок "НАКАЗУЮ:" ===== */
+        .order-decree {
+            font-weight: 700;
+            font-size: 12pt;
+            margin: 0.3em 0 0.1em 0;
+        }
+
+        /* ===== Пункти наказу ===== */
+        .order-point {
+            margin: 0.2em 0 0.2em 1.2em;
+            font-size: 12pt;
+            line-height: 1.4;
+            text-align: justify;
+        }
+        .order-point .field-text {
+            min-width: 60px;
+        }
+        .order-point .field-large {
+            display: inline-block;
+            width: calc(100% - 1.5em);
+            min-width: 100px;
+            border: 1px dashed #2c5f8a;
+            background-color: #f9f9f9;
+            padding: 2px 4px;
+            font-size: 12pt;
+            min-height: 1.2em;
+            line-height: 1.3;
+            vertical-align: middle;
+            box-sizing: border-box;
+        }
+        .order-point .point-number {
+            display: inline-block;
+            min-width: 1.5em;
+            font-weight: 700;
+            vertical-align: top;
+        }
+
+        /* ===== Підпис (повністю як у листі) ===== */
+        .signature-block {
+            margin-top: 1em;
+            text-align: left;
+            font-size: 12pt;
+        }
+        .signature-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 0.1em;
+        }
+        .signature-line .label {
+            font-weight: normal;
+            font-size: 12pt;
+        }
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 0.1em;
+            flex-wrap: wrap;
+        }
+        .signature-row .signature-company {
+            text-align: left;
+            flex: 0 1 auto;
+            min-width: 150px;
+        }
+        .signature-row .signature-name {
+            text-align: right;
+            flex: 0 1 auto;
+            min-width: 180px;
+            font-weight: 600;
+        }
+        .signature-row .field-text {
+            min-width: 120px;
+            font-weight: normal;
+        }
+        .signature-row .field-text.name-field {
+            font-weight: 600;
+        }
+
+        /* ===== Нижній колонтитул (як у листі) ===== */
+        .footer {
+            position: absolute;
+            bottom: 6mm;
+            left: 8mm;
+            right: 8mm;
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 4px;
+            font-family: Arial, sans-serif;
+        }
+        .footer .field-small {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 3px;
+            display: inline-block;
+            font-size: 8.5pt;
+            min-height: 1.1em;
+            line-height: 1.1;
+            color: #1a3b5c;
+            font-family: Arial, sans-serif;
+            min-width: 30px;
+        }
+        .footer .field-small::before {
+            content: attr(data-hash);
+            font-size: 5px;
+            color: #999;
+            display: block;
+            text-align: right;
+            line-height: 1;
+        }
+
+        /* ===== Інструкція ===== */
+        .instruction-block {
+            width: 100%;
+            margin: 16px 0 0 0;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            background: #f5f5f5;
+            font-size: 10px;
+            color: #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .instruction-block strong {
+            font-size: 11px;
+        }
+        .instruction-block ul {
+            margin: 4px 0 0 18px;
+            line-height: 1.5;
+            columns: 2;
+            column-gap: 24px;
+        }
+        .instruction-block code {
+            background: #e8e8e8;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 9px;
+        }
+        @media (max-width: 600px) {
+            .instruction-block ul {
+                columns: 1;
+            }
+            .signature-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .signature-row .signature-name {
+                text-align: left;
+                width: 100%;
+            }
+            .footer {
+                position: static;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ============================================================ -->
+    <!--  1. ВЕРХНІЙ КОЛОНТИТУЛ (реквізити організації) - все по центру -->
+    <!-- ============================================================ -->
+    <div class="header-footer doc-block">
+        <div class="company-name">
+            <span class="field-small" data-hash="#company-full" id="company-full" style="font-weight:700; font-size:11pt; min-width:200px; border:1px dashed #2c5f8a; background:#f9f9f9; padding:0 4px; text-align:center;">Злата</span>
+        </div>
+        <div class="details">
+            <span>
+                <span class="label">ЄДРПОУ</span>
+                <span class="field-small" data-hash="#edrpou" id="edrpou" style="min-width:60px;"></span>
+            </span>
+            <span>
+                <span class="label">адреса</span>
+                <span class="field-small" data-hash="#address" id="address" style="min-width:150px;"></span>
+            </span>
+            <span>
+                <span class="label">р/р</span>
+                <span class="field-small" data-hash="#account" id="account" style="min-width:120px;"></span>
+            </span>
+            <span>
+                <span class="label">банк</span>
+                <span class="field-small" data-hash="#bank" id="bank" style="min-width:130px;"></span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  2. ЗАГОЛОВОК НАКАЗУ (опущено на 6 рядків)                   -->
+    <!-- ============================================================ -->
+    <div class="order-header doc-block">
+        НАКАЗ № <span class="field field-number" data-hash="#order-number" id="order-number" style="min-width:50px;">1-O</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  3. МІСТО (зліва) ТА ДАТА (справа)                           -->
+    <!-- ============================================================ -->
+    <div class="order-meta doc-block">
+        <span class="city-group">
+            <span class="field field-text" data-hash="#city" id="city" style="min-width:60px;">вввввв</span>
+        </span>
+        <span class="date-group">
+            <span class="field field-date" data-hash="#day" id="day" style="min-width:25px;">27</span>
+            <span class="field field-date" data-hash="#month" id="month" style="min-width:50px;">жовтня</span>
+            <span class="field field-date" data-hash="#year" id="year" style="min-width:35px;">2026</span>
+            <span>р.</span>
+        </span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  4. ТЕМА (вирівняно по лівому краю)                          -->
+    <!-- ============================================================ -->
+    <div class="order-subject doc-block">
+        <span class="field field-large" data-hash="#subject" id="subject">11111</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  5. ОСНОВНИЙ ТЕКСТ                                           -->
+    <!-- ============================================================ -->
+    <div class="order-text doc-block">
+        <span class="field field-large" data-hash="#body-text" id="body-text">1111</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  6. НАКАЗУЮ:                                                 -->
+    <!-- ============================================================ -->
+    <div class="order-decree doc-block">НАКАЗУЮ:</div>
+
+    <!-- ============================================================ -->
+    <!--  7. ПУНКТ 1 (перший з n пунктів)                            -->
+    <!-- ============================================================ -->
+    <div class="order-point doc-block">
+        <span class="point-number field field-text" data-hash="#point-number-1" id="point-number-1" style="min-width:20px; font-weight:700;">1.</span>
+        <span class="field field-large" data-hash="#point-text-1" id="point-text-1">111</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  8. ПУНКТ 2 (останній, номер n+1)                           -->
+    <!-- ============================================================ -->
+    <div class="order-point doc-block">
+        <span class="point-number field field-text" data-hash="#point-number-last" id="point-number-last" style="min-width:20px; font-weight:700;">2.</span>
+        <span class="field field-large" data-hash="#point-text-last" id="point-text-last">Контроль за виконанням наказу залишаю за собою.</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  9. ПІДПИС (як у листі)                                      -->
+    <!-- ============================================================ -->
+    <div class="signature-block doc-block">
+        <div class="signature-row">
+            <span class="signature-company">
+                <span class="field field-text" data-hash="#signature-position" id="signature-position" style="min-width:120px;">ввввв</span>
+            </span>
+        </div>
+        <div class="signature-row">
+            <span class="signature-company">
+                <span class="field field-text" data-hash="#signature-company" id="signature-company" style="min-width:150px;">Злата</span>
+            </span>
+            <span class="signature-name">
+                <span class="field field-text name-field" data-hash="#signature-name" id="signature-name" style="min-width:180px; font-weight:600;">Прпорп</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  10. ІНСТРУКЦІЯ                                               -->
+    <!-- ============================================================ -->
+ 
+</div>
+</body>
+</html>

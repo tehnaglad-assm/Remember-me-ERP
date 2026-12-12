@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Analytics / Order Analytics</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Analytics / Order Analytics</h1>
+<p>Accounting of payments for My Company's orders and the order history.</p>
+<h2>Header</h2>
+<ul>
+<li>Select the «Customer», «My Company» and «Order No.» (the list holds only orders accepted for work). The «Old Customer debt» and «My Company old debt» fields hold debts that arose before you started working in the program; they are remembered for the Customer + My Company pair.</li>
+<li>To enter a payment specify the «Payment Date» (calendar) and «Payments Amount» and press «Save Payment»: the payment is written to the database and appears in the payment table on the left (Payment Date, Payment Amount).</li>
+</ul>
+<h2>The «Order History» table</h2>
+<ul>
+<li>Columns: Customer, Order No. (with the suffix «-акт» or «-вн» by order type), Order Date (the date it was accepted for work), price excl. VAT and incl. VAT (the sum of active invoice items; VAT is added if My Company is a VAT payer), Payment Deferral (the date calculated at shipment), Payment Amount, Order Marker, Invoice No., ACT/VN No., ACT/VN Date, Shipment excl. VAT and incl. VAT.</li>
+<li>The field above the table filters rows by the typed text; the Customer / My Company / Order No. lists narrow the table in a cascade.</li>
+<li>The table data is used on the «Financial Result» tab (receipts and VAT).</li>
+</ul>
+</body></html>

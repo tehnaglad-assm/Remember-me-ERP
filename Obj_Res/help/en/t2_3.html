@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Requests / Edit Request</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Requests / Edit Request</h1>
+<p>Correcting an already saved request.</p>
+<h2>Selecting a request</h2>
+<ul>
+<li>Select the «Customer», «My Company» and «Request no.». The request items are loaded into the table, and the Initiator, date and order marker are filled in from the request.</li>
+<li>Customer, My Company and number are used for selection only - they cannot be changed. The initiator, the request date and the order name marker can be changed.</li>
+</ul>
+<h2>Editing items</h2>
+<ul>
+<li>In the «Request Information» table you can change Item, Unit, Qty and Notes. The «Edit Status» column shows the item's system status and the «Editing» mark on changed items.</li>
+<li>If a quote, invoice, order or shipment has already been issued for an item, the «Qty» field of that item is locked; the Initiator and request date are then closed too. Item, unit, notes and marker can always be edited.</li>
+<li>Items cannot be added or deleted here.</li>
+</ul>
+<h2>Buttons</h2>
+<ul>
+<li>«Accept changes» moves your edits into the table row (status «Editing»).</li>
+<li>«Save Request» validates all changes and writes them to the database in one operation; on failure the changes are rolled back completely.</li>
+<li>«Export to file» creates the html document «Edit Request» in the New_Request folder and opens it.</li>
+<li>The file lists («Created files», «Drawings», «Contracts and Specifications») work as on the «New Request» tab.</li>
+</ul>
+</body></html>

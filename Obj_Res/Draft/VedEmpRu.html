@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>
+@page{size:A4 landscape;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:"Times New Roman",Times,serif;font-size:11pt;color:#000;margin:0;padding:12mm;background:#fff}
+.org{font-size:13pt;line-height:1.5}
+.org span.v{font-weight:600;margin-left:6px}
+.title{background:#bfbfbf;font-size:16pt;font-weight:700;padding:5px 0 5px 34px;margin:16px 0 14px;white-space:nowrap}
+.title .v{display:inline-block;min-width:110px;text-align:center;border-bottom:1px solid #000}
+.title .w{font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+table{border-collapse:collapse}
+td,th{border:1px solid #000;padding:3px 6px;font-size:10pt}
+th{font-weight:700;text-align:center}
+.info td,.info th{font-size:9.5pt;text-align:center}
+.info .num{text-align:right;font-weight:700;min-width:70px}
+.info .sub{text-align:center}
+.sum{margin-left:auto}
+.sum td{font-style:italic;font-weight:700;font-size:10.5pt;padding:4px 8px;border-style:dotted solid}
+.sum td.v{min-width:110px;text-align:right;font-style:normal;font-weight:400;border-style:solid;border-width:1px}
+.sum td.v.b{font-weight:700}
+.main{width:100%;margin-top:34px}
+.main th{background:#e7e7e7;font-weight:400;font-size:9.5pt}
+.main th.b{font-weight:700}
+.main td{height:26px;text-align:right}
+.main td.n{text-align:left}
+.main td.c{text-align:center}
+</style>
+</head>
+<body>
+<div class="org">Наименование организации <span class="v" id="org-name"></span></div>
+<div class="org">Идентификационный код <span class="v" id="org-code"></span></div>
+<div class="title">Ведомость начисления заработной платы за <span class="v" id="period-month"></span> <span class="w">месяц</span> <span class="v" id="period-year" style="min-width:80px"></span> <span class="w">год</span></div>
+<div class="top">
+<table class="info">
+<tr><th colspan="2">Норма отработанного времени</th><th colspan="2">Мин. знач. ЕСН</th><th colspan="2">Налоговая льгота</th></tr>
+<tr><td class="num"><span id="norm-days">0</span></td><td>дней</td><td class="sub">зп</td><td class="num"><span id="min-wage">0,00</span></td><td class="sub">гран. знач. зп</td><td class="num"><span id="tax-limit">0,00</span></td></tr>
+<tr><td class="num"><span id="norm-hours">0</span></td><td>часов</td><td class="sub">есн</td><td class="num"><span id="min-esv">0,00</span></td><td class="sub">льгота</td><td class="num"><span id="tax-benefit">0,00</span></td></tr>
+<tr><td colspan="3" style="font-weight:700">прожиточный минимум для трудоспособного лица</td><td class="num" colspan="1"><span id="living-min">0,00</span></td><td colspan="2" style="border:none"></td></tr>
+</table>
+<table class="sum">
+<tr><td>НДФЛ</td><td class="v"><span id="sum-pdfo">0,00</span></td></tr>
+<tr><td>Военный сбор</td><td class="v"><span id="sum-war">0,00</span></td></tr>
+<tr><td>ЕСН</td><td class="v"><span id="sum-esv">0,00</span></td></tr>
+<tr><td>всего налогов</td><td class="v b"><span id="sum-taxes">0,00</span></td></tr>
+<tr><td>з/п к получению</td><td class="v"><span id="sum-net">0,00</span></td></tr>
+<tr><td>всего</td><td class="v b"><span id="sum-total">0,00</span></td></tr>
+</table>
+</div>
+<table class="main">
+<tr>
+<th rowspan="3" style="width:19%">Ф.И.О.</th>
+<th colspan="2" rowspan="2">Отработано</th>
+<th>Начислено по видам выплат</th>
+<th colspan="4">Удержано</th>
+<th rowspan="3" style="width:8%">Сумма к оплате на руки за месяц</th>
+<th colspan="4" class="b">ЕСН</th>
+</tr>
+<tr>
+<th rowspan="2">Заработная плата</th>
+<th colspan="2">НДФЛ</th><th rowspan="2">В.сб.</th><th rowspan="2">Всего удержано</th>
+<th>ЗП</th><th colspan="3">Начислено ЕСН</th>
+</tr>
+<tr>
+<th style="width:3%">дн</th><th style="width:3%">час</th>
+<th>льгота</th><th>НДФЛ</th>
+<th>Доначислено для ЕСН</th><th>ЕСН</th><th>доначислено ЕСН</th><th>итого</th>
+</tr>
+<tr>
+<td class="n"><span id="emp-name"></span></td>
+<td class="c"><span id="worked-days"></span></td><td class="c"><span id="worked-hours"></span></td>
+<td><span id="accrued-salary">0,00</span></td>
+<td><span id="pdfo-benefit">0,00</span></td><td><span id="pdfo">0,00</span></td><td><span id="war-levy">0,00</span></td><td><span id="held-total">0,00</span></td>
+<td><span id="net-pay">0,00</span></td>
+<td><span id="esv-addfor">0,00</span></td><td><span id="esv">0,00</span></td><td><span id="esv-add">0,00</span></td><td><span id="esv-total">0,00</span></td>
+</tr>
+<tr><td class="n">Место работы: <span id="workplace"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<!--pay-begin-->
+<tr><td class="n" style="font-weight:700;font-style:italic">в том числе:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<!--pay-row-->
+<tr><td class="n"><span id="pay-name-1"></span></td><td></td><td></td><td><span id="pay-sum-1"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<!--pay-end-->
+</table>
+</body>
+</html>

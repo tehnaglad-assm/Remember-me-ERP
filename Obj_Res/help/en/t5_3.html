@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Deliveries / Department Accounting</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Deliveries / Department Accounting</h1>
+<p>Payroll of My Company's employees, cash desk and the department budget. Data is written to the database automatically - there is no «Save» button on the tab.</p>
+<h2>Employee and period</h2>
+<ul>
+<li>Select the «My Company», then the «Reporting Month» and «Reporting Year», then the «Select Employee». The «Disability» checkbox relates to My Company. The «Enterprise Cash» employee is a service record for the common cash desk; its personal fields are locked.</li>
+<li>For an employee you set: salary, hourly pay, travel, premium per month or per day, vacation days per year («Leave days per year setting»), «Leave balance, days» and «Leave days at start of month», coefficients («Overtime Calculation, Coef.», «Vacation Pay Calc., Coef.», «Sick Pay Calc., Coef.») and «Salary cost purpose» (Cost price, Production overheads, Administrative, Sales).</li>
+<li>Settings are stored by period: a change applies from the selected month and carries over to future months; past periods do not change.</li>
+<li>Two overtime calculation methods (Method No. 1 and Method No. 2) are shown under the settings; the selected one is used in the calculation.</li>
+</ul>
+<h2>Timesheets and calculation</h2>
+<ul>
+<li>The timesheet tables (for a staff and a hired worker) and «Travel Costs» are filled in by days of the month.</li>
+<li>The «Calculation for Period» block is built automatically: working days and hours, days worked, overtime, basic salary, compensations, premiums, sick pay, vacation pay, total accrued for the period.</li>
+</ul>
+<h2>Cash desk and payments</h2>
+<ul>
+<li>«CASH DESK»: enter an amount in the «Receipts» field, the date and notes and press «+» - the receipt is written to My Company's cash desk. «EXPENSES»: enter an amount in the «Payment» field and press «+» - the payment is written to the selected employee.</li>
+<li>The «Current Production Budget» table: «Cash Surplus» (cash balance) and «Cash Deficit» (the company's debt) are cumulative and carry over to following periods; «Receipts for Period» and «Expenses for Period» are for the selected month (expenses - payments to all employees of My Company).</li>
+<li>The «Current payments to Employee» table: «Amount payable» (debt to the employee) and «Overpayment» (advances) carried over from past months, and the list of the month's payments. A payment amount from the 3rd row can be corrected by double-click or the F2 key; the note will read «was … - the payment amount was corrected».</li>
+</ul>
+<h2>Reporting</h2>
+<ul>
+<li>The «REPORTING» block: choose the report type and press «Generate»: «Payslip», «Annual Employee Report», «Employee Report for period», «Annual Crew Report», «Crew Report for period», «Annual Cash Desk Report», «Cash Desk Report for period», «Report to Management».</li>
+<li>Reports are created in the Added folder and opened in the browser. «Report to Management» asks before generating which calculations to show (checkboxes «Without Travel and Premiums», «Without Overtime», etc.).</li>
+</ul>
+</body></html>

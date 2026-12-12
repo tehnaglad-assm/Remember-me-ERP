@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Видаткова накладна</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm 12mm 12mm 12mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            background: #e6e6e6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .invoice-wrapper {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 8mm 12mm 12mm 12mm;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+        td, th {
+            border: none;
+            padding: 2px 4px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .center { text-align: center; }
+        .right { text-align: right; }
+        .left { text-align: left; }
+        .bold { font-weight: 700; }
+        .small { font-size: 9px; }
+
+        /* Поля для ввода данных — многострочные */
+        .field {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: inline-block;
+            min-width: 40px;
+            font-weight: normal;
+            color: #1a3b5c;
+            font-size: 11px;
+            min-height: 18px;
+            vertical-align: top;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-block {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+            min-height: 18px;
+            font-size: 11px;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-number {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            color: #004080;
+            display: inline-block;
+            min-width: 25px;
+            max-width: 100%;
+            font-size: 11px;
+            min-height: 18px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-align: center;
+        }
+        .field-amount {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            color: #004080;
+            text-align: right;
+            display: inline-block;
+            min-width: 50px;
+            font-size: 11px;
+            min-height: 18px;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-date {
+            background-color: #f0f7ff;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 30px;
+            font-size: 11px;
+            min-height: 18px;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-text {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 1px 4px;
+            display: inline-block;
+            min-width: 50px;
+            font-size: 11px;
+            min-height: 18px;
+            vertical-align: top;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 2px 4px;
+            display: block;
+            width: 100%;
+            min-height: 22px;
+            font-size: 11px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .field-signature {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 4px 4px;
+            display: block;
+            width: 100%;
+            min-height: 28px;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Хештеги для полей ввода */
+        .field::before, .field-block::before, .field-number::before, .field-amount::before,
+        .field-date::before, .field-text::before, .field-large::before, .field-signature::before {
+            content: attr(data-hash);
+            font-size: 7px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 1px;
+        }
+
+        /* ===== СТИЛІ ДЛЯ ДРУКУ ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .invoice-wrapper {
+                width: 100%;
+                min-height: auto;
+                padding: 8mm 12mm 12mm 12mm;
+                box-shadow: none;
+                margin: 0;
+            }
+            /* Ховаємо хештеги */
+            .field::before, .field-block::before, .field-number::before, .field-amount::before,
+            .field-date::before, .field-text::before, .field-large::before, .field-signature::before {
+                display: none;
+            }
+            /* Робимо границі та фон полів невидимими при друці */
+            .field, .field-block, .field-number, .field-amount, .field-date, .field-text, .field-large, .field-signature {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            /* Прибираємо рамки та фон у полів всередині таблиці товарів */
+            .items-table .field,
+            .items-table .field-block,
+            .items-table .field-number,
+            .items-table .field-amount,
+            .items-table .field-text,
+            .items-table .field-large {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+            /* Блок інструкції – приховати */
+            .instruction-block {
+                display: none !important;
+            }
+        }
+
+        /* Заголовок */
+        .invoice-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            margin: 0 0 12px 0;
+        }
+
+        /* Інформація про документ */
+        .info-table {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .info-table td {
+            padding: 1px 4px;
+            vertical-align: top;
+        }
+        .info-table .label {
+            font-weight: 700;
+            width: 90px;
+            white-space: nowrap;
+        }
+        .info-table .value {
+            width: auto;
+        }
+        .info-table .details {
+            white-space: pre-line;
+            line-height: 1.3;
+        }
+
+        /* Таблиця товарів */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #000;
+            margin: 6px 0;
+            table-layout: fixed;
+        }
+        .items-table td, .items-table th {
+            border: 1px solid #000;
+            padding: 3px 5px;
+            font-size: 11px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            vertical-align: middle;
+        }
+        .items-table .header td, .items-table .header th {
+            background: #f0f0f0;
+            font-weight: 700;
+            text-align: center;
+        }
+        /* Оптимізована ширина колонок */
+        .items-table .col-num {
+            width: 6%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-name {
+            width: 38%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-qty {
+            width: 10%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-unit {
+            width: 12%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-price {
+            width: 14%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .col-sum {
+            width: 20%;
+            text-align: right;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Підсумки */
+        .totals-table {
+            width: 100%;
+            margin: 4px 0;
+        }
+        .totals-table td {
+            padding: 1px 4px;
+        }
+        .totals-table .label-total {
+            text-align: right;
+            font-weight: 700;
+            width: 84%;
+        }
+        .totals-table .value-total {
+            text-align: right;
+            width: 16%;
+            font-weight: 700;
+        }
+
+        /* Сума словами */
+        .amount-words {
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        /* Підписи */
+        .signatures-table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+        .signatures-table td {
+            width: 50%;
+            vertical-align: top;
+            padding-right: 15px;
+        }
+        .signatures-table .sign-line {
+            margin-top: 16px;
+            border-bottom: 1px solid #000;
+            height: 16px;
+        }
+        .signatures-table .signature-name {
+            margin-top: 3px;
+            font-weight: 700;
+        }
+        .signatures-table .note {
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        /* Блок інструкції */
+        .instruction-block {
+            width: 100%;
+            margin: 25px 0 0 0;
+            border: 1px solid #ccc;
+            padding: 12px 16px;
+            background: #f5f5f5;
+            font-size: 11px;
+            color: #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .instruction-block strong {
+            font-size: 12px;
+        }
+        .instruction-block ul {
+            margin: 6px 0 0 20px;
+            line-height: 1.6;
+            columns: 2;
+            column-gap: 30px;
+        }
+        .instruction-block code {
+            background: #e8e8e8;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+        @media (max-width: 600px) {
+            .instruction-block ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="invoice-wrapper">
+
+    <!-- ============================================ -->
+    <!-- ЗАГОЛОВОК -->
+    <!-- ============================================ -->
+    <div class="invoice-title">
+        ВИДАТКОВА НАКЛАДНА<br>
+        № <span class="field field-number" data-hash="#inv-number" id="inv-number">24</span>
+        від <span class="field field-date" data-hash="#inv-day" id="inv-day">31</span>
+        <span class="field field-date" data-hash="#inv-month" id="inv-month">травня</span>
+        <span class="field field-date" data-hash="#inv-year" id="inv-year">2026</span> р.
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ІНФОРМАЦІЯ ПРО СТОРОНИ -->
+    <!-- ============================================ -->
+    <table class="info-table">
+        <tr>
+            <td class="label">Постачальник:</td>
+            <td class="value"><strong><span class="field field-text" data-hash="#supplier-name" id="supplier-name">ТОВАРИСТВО </span></strong></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td class="value details"><span class="field field-large" data-hash="#supplier-details" id="supplier-details">код за ,<br>ІПН ,<br>п/р UA2908 у банку ПАТ "КРЕДІ АГРІКОЛЬ БАНК",<br>вул.Янтарная, буд 4 м. Миколаїв, 54000</span></td>
+        </tr>
+        <tr>
+            <td class="label">Покупець:</td>
+            <td class="value"><strong><span class="field field-text" data-hash="#buyer-name" id="buyer-name">ТОВ </span></strong></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td class="value details"><span class="field field-large" data-hash="#buyer-details" id="buyer-details">код ,<br>ІПН </span></td>
+        </tr>
+        <tr>
+            <td class="label">Договір:</td>
+            <td class="value"><span class="field field-text" data-hash="#contract" id="contract">договір </span></td>
+        </tr>
+        <tr>
+            <td class="label">Склад:</td>
+            <td class="value"><span class="field field-text" data-hash="#warehouse" id="warehouse">м. </span></td>
+        </tr>
+    </table>
+
+    <!-- ============================================ -->
+    <!-- ТАБЛИЦЯ ТОВАРІВ -->
+    <!-- ============================================ -->
+    <table class="items-table">
+        <tr class="header">
+            <td class="col-num">№</td>
+            <td class="col-name">Найменування товару</td>
+            <td class="col-qty">Кіл-сть</td>
+            <td class="col-unit">Од.</td>
+            <td class="col-price">Ціна без ПДВ</td>
+            <td class="col-sum">Сума без ПДВ</td>
+        </tr>
+        <!-- Товар 1 -->
+        <tr class="item-row">
+            <td class="col-num"><span class="field field-number" data-hash="#item-number-1" id="item-number-1">1</span></td>
+            <td class="col-name"><span class="field field-block" data-hash="#item-name-1" id="item-name-1">Важиль наливного крану</span></td>
+            <td class="col-qty"><span class="field field-number" data-hash="#item-qty-1" id="item-qty-1">36</span></td>
+            <td class="col-unit"><span class="field field-text" data-hash="#item-unit-1" id="item-unit-1">шт</span></td>
+            <td class="col-price"><span class="field field-amount" data-hash="#item-price-1" id="item-price-1">2 083,33</span></td>
+            <td class="col-sum"><span class="field field-amount" data-hash="#item-sum-1" id="item-sum-1">74 999,88</span></td>
+        </tr>
+        <!-- Товар 2 -->
+
+    </table>
+
+    <!-- ============================================ -->
+    <!-- ПІДСУМКИ -->
+    <!-- ============================================ -->
+    <table class="totals-table">
+        <tr>
+            <td class="label-total">Всього:</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#total-without-vat" id="total-without-vat">74 999,88</span></td>
+        </tr>
+        <tr>
+            <td class="label-total">Сума ПДВ:</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#vat-amount" id="vat-amount">14 999,98</span></td>
+        </tr>
+        <tr>
+            <td class="label-total">Всього із ПДВ:</td>
+            <td class="value-total"><span class="field field-amount" data-hash="#total-with-vat" id="total-with-vat">89 999,86</span></td>
+        </tr>
+    </table>
+
+    <!-- ============================================ -->
+    <!-- СУМА СЛОВАМИ -->
+    <!-- ============================================ -->
+    <div class="amount-words">
+        <strong>Всього найменувань:</strong> <span class="field field-number" data-hash="#items-count" id="items-count">3</span>, на суму <span class="field field-amount" data-hash="#total-with-vat-words" id="total-with-vat-words">89 999,86</span><br><br>
+        <span class="field field-text" data-hash="#amount-in-words" id="amount-in-words">Вісімдесят дев'ять тисяч дев'ятсот дев'яносто дев'ять гривень 86 копійок</span><br>
+        У т.ч. ПДВ: <span class="field field-text" data-hash="#vat-in-words" id="vat-in-words">Чотирнадцять тисяч дев'ятсот дев'яносто дев'ять гривень 98 копійок</span>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ПІДПИСИ -->
+    <!-- ============================================ -->
+    <table class="signatures-table">
+        <tr>
+            <td>
+                <strong>Від постачальника*</strong>
+                <div class="sign-line"></div>
+                <div class="signature-name"><span class="field field-signature" data-hash="#supplier-signature" id="supplier-signature">Директор </span></div>
+            </td>
+            <td>
+                <strong>Отримав(ла)</strong>
+                <div class="sign-line"></div>
+                <div class="signature-name"><span class="field field-signature" data-hash="#receiver-signature" id="receiver-signature">&nbsp;</span></div>
+            </td>
+        </tr>
+
+    </table>
+
+    <div class="note" style="font-size:9px; margin-top:4px;">
+        * Відповідальний за здійснення господарської операції і правильність її оформлення
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ІНСТРУКЦІЯ ДЛЯ РОЗРОБНИКА -->
+    <!-- ============================================ -->
+</div>
+</body>
+</html>

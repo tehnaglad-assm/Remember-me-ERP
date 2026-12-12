@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Deliveries / Shipment</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Deliveries / Shipment</h1>
+<p>Shipment of goods or provision of services under an order.</p>
+<h2>Header</h2>
+<ul>
+<li>Select the «Customer», «My Company» and «Order no.». The «DN/Act» document type is taken from the order's quote. The «Delivery no.» field: empty - a new shipment is entered (the number is assigned separately for ВН and АКТ); a number selected - a previously saved shipment opens for viewing only.</li>
+<li>The «Address for Customer Docs» and «Address for My Company Docs» fields are filled in from the «Counterparties» tab.</li>
+</ul>
+<h2>The «Current Shipment for Order» table</h2>
+<ul>
+<li>For each item the balance and input columns are shown: «Qty to Ship», «Shipment Date» and «Note». Shipping in parts is possible.</li>
+<li>When an item's balance becomes zero, its status on the «View Requests» tab changes to «Order№N-Shipment№K».</li>
+<li>On saving, the payment deferral date is calculated (by the contract from the «Invoice» tab) and written to the database; the «View Requests» tab highlights such a row in green.</li>
+</ul>
+<h2>Buttons and files</h2>
+<ul>
+<li>«Save Shipment» writes the shipment; «Export to file» creates an АКТ or ВН document from the template in the Draft folder, in the Akt folder, and opens it; «Clear - Do not save» resets the form.</li>
+<li>The «Created files» list shows the shipment documents (right-click menu: Open, Open in Excel/Word, Copy).</li>
+</ul>
+</body></html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoA</title>
+    <style>
+        /* ===== Глобальні стилі ===== */
+        @page {
+            size: A4 portrait;
+            margin: 6mm 15mm 6mm 15mm;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            background: #e6e6e6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.15;
+        }
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 6mm 16mm 6mm 16mm;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== Поля для введення ===== */
+        .field,
+        .field-text,
+        .field-number,
+        .field-amount,
+        .field-date {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: inline-block;
+            min-width: 40px;
+            font-weight: normal;
+            color: #1a3b5c;
+            font-size: 10pt;
+            min-height: 1.0em;
+            line-height: 1.0;
+            vertical-align: middle;
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-tiny {
+            min-height: 0.9em;
+            line-height: 0.9;
+        }
+        .field-block,
+        .field-large {
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            display: block;
+            width: 100%;
+            font-weight: normal;
+            color: #1a3b5c;
+            min-height: 1.0em;
+            font-size: 10pt;
+            line-height: 1.0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .field-multiline {
+            min-height: 2.2em;
+            line-height: 1.15;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Хештеги */
+        .field::before, .field-block::before, .field-number::before, .field-amount::before,
+        .field-date::before, .field-text::before, .field-large::before {
+            content: attr(data-hash);
+            font-size: 6px;
+            color: #999;
+            display: block;
+            text-align: right;
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 0px;
+        }
+
+        /* ===== Стилі для друку ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .page {
+                width: 100%;
+                min-height: auto;
+                padding: 4mm 12mm 4mm 12mm;
+                box-shadow: none;
+                margin: 0;
+            }
+            /* Ховаємо хештеги */
+            .field::before, .field-block::before, .field-number::before, .field-amount::before,
+            .field-date::before, .field-text::before, .field-large::before {
+                display: none;
+            }
+            /* Робимо границі та фон полів невидимими при друці */
+            .field, .field-block, .field-number, .field-amount, .field-date, .field-text, .field-large {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                color: #000 !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            .instruction-block {
+                display: none;
+            }
+            /* Також прибираємо рамки/фон у полів всередині таблиці */
+            .items-table .field,
+            .items-table .field-block,
+            .items-table .field-text,
+            .items-table .field-number {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
+
+        /* ===== Стилі документа ===== */
+        .doc-block {
+            margin-bottom: 0.02em;
+        }
+        .recipient-line, .payer-line {
+            margin-bottom: 0;
+        }
+        .recipient-label, .payer-label {
+            font-size: 10pt;
+            color: #333;
+            margin-top: 0;
+        }
+        .edrpou-line {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 0.02em 0;
+        }
+        .bank-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0.02em 0;
+        }
+        .bank-row .bank-label {
+            font-size: 10pt;
+            color: #333;
+        }
+        .validity-line {
+            margin: 0.05em 0 0.02em 0;
+        }
+        .title-block {
+            text-align: center;
+            font-weight: 700;
+            font-size: 16pt;
+            margin: 0.08em 0 0.02em 0;
+        }
+        .title-block .field-number {
+            font-size: 14pt;
+            font-weight: 700;
+        }
+        .issue-date-line {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            gap: 6px;
+            margin: 0.02em 0;
+        }
+        .issued-to-line, .doc-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0.02em 0;
+        }
+        .doc-line .sub-label {
+            margin-left: 4px;
+            margin-right: 2px;
+        }
+        /* Окрема строка для паспортних даних */
+        .passport-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0.02em 0;
+            padding-left: 0;
+        }
+        .passport-line .sub-label {
+            margin-left: 6px;
+            margin-right: 2px;
+            white-space: nowrap;
+        }
+        .receive-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0.04em 0;
+        }
+        .receive-line .ref-label {
+            font-size: 10pt;
+            color: #333;
+        }
+
+        /* ===== Таблиця цінностей ===== */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #000;
+            margin: 0.05em 0 0.05em 0;
+            table-layout: fixed;
+            font-size: 10pt;
+        }
+        .items-table td, .items-table th {
+            border: 1px solid #000;
+            padding: 1px 4px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .items-table .header td, .items-table .header th {
+            background: #f0f0f0;
+            font-weight: 700;
+            text-align: center;
+        }
+        .items-table .col-num {
+            width: 10%;
+            text-align: center;
+        }
+        .items-table .col-name {
+            width: 46%;
+        }
+        .items-table .col-unit {
+            width: 16%;
+            text-align: center;
+        }
+        .items-table .col-qty {
+            width: 28%;
+            text-align: center;
+        }
+        .items-table .field,
+        .items-table .field-block,
+        .items-table .field-text {
+            font-size: 10pt;
+            background-color: #f9f9f9;
+            border: 1px dashed #2c5f8a;
+            padding: 0 4px;
+            min-height: 1.0em;
+            width: 100%;
+            box-sizing: border-box;
+            line-height: 1.0;
+        }
+        .items-table .field-block {
+            display: block;
+            min-height: 1.0em;
+        }
+
+        /* ===== Підписи ===== */
+        .signatures {
+            margin-top: 0.05em;
+        }
+        .sig-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin: 0.02em 0;
+        }
+        .sig-line .label {
+            font-size: 10pt;
+        }
+        .sig-line .field {
+            min-width: 100px;
+        }
+        /* Статичні підкреслення */
+        .static-underline {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 320px;
+            height: 1em;
+            vertical-align: baseline;
+        }
+        .static-underline-short {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 180px;
+            height: 1em;
+            vertical-align: baseline;
+        }
+        .certify-note {
+            font-size: 9pt;
+            color: #333;
+            margin-left: 6px;
+        }
+        .sig-stamp {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .sig-stamp .stamp-place {
+            display: inline-block;
+            width: 100px;
+            height: 22px;
+            border: 1.5px dashed #666;
+            border-radius: 4px;
+            margin-left: 4px;
+            background: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9pt;
+            color: #888;
+        }
+        /* ===== Відступи для строк Керівник/Головний бухгалтер ===== */
+        .sig-line-indent {
+            margin-top: 0.9em;      /* відступ вниз на одну строку */
+        }
+        /* ===== Відступ для строки "Підпис" ===== */
+        .sig-line-signature {
+            margin-top: 0.9em;      /* відступ вниз на одну строку від таблиці */
+        }
+
+        /* ===== Інструкція (невидима при друці) ===== */
+        .instruction-block {
+            width: 100%;
+            margin: 18px 0 0 0;
+            border: 1px solid #ccc;
+            padding: 10px 14px;
+            background: #f5f5f5;
+            font-size: 10px;
+            color: #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .instruction-block strong {
+            font-size: 11px;
+        }
+        .instruction-block ul {
+            margin: 4px 0 0 18px;
+            line-height: 1.5;
+            columns: 2;
+            column-gap: 24px;
+        }
+        .instruction-block code {
+            background: #e8e8e8;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 9px;
+        }
+        @media (max-width: 600px) {
+            .instruction-block ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ============================================================ -->
+    <!--  1. ОДЕРЖУВАЧ                                                -->
+    <!-- ============================================================ -->
+    <div class="recipient-line doc-block">
+        <span class="field field-large field-tiny" data-hash="#recipient-name" id="recipient-name" style="min-height:0.8em; line-height:0.9;">Виконавець 1</span>
+    </div>
+    <div class="recipient-line doc-block">
+        <span class="field field-large field-tiny" data-hash="#recipient-address" id="recipient-address" style="min-height:0.8em; line-height:0.9;">01001, м. Київ, вул. Хрещатик, 1, оф. 12</span>
+    </div>
+    <div class="recipient-label doc-block">recipient company and its address</div>
+
+    <!-- ЄДРПОУ -->
+    <div class="edrpou-line doc-block">
+        <span>EDRPOU Code</span>
+        <span class="field field-text" data-hash="#edrpou" id="edrpou" style="min-width:100px;">12345678</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  2. ПЛАТНИК                                                  -->
+    <!-- ============================================================ -->
+    <div class="payer-line doc-block">
+        <span class="field field-large field-tiny" data-hash="#payer-name" id="payer-name" style="min-height:0.8em; line-height:0.9;">Виконавець 1</span>
+    </div>
+    <div class="payer-line doc-block">
+        <span class="field field-large field-tiny" data-hash="#payer-address" id="payer-address" style="min-height:0.8em; line-height:0.9;">01001, м. Київ, вул. Хрещатик, 1, оф. 12</span>
+    </div>
+    <div class="payer-label doc-block">paying enterprise and its address</div>
+
+    <!-- ============================================================ -->
+    <!--  3. БАНКІВСЬКІ РЕКВІЗИТИ                                     -->
+    <!-- ============================================================ -->
+    <div class="bank-row doc-block">
+        <span>IBAN</span>
+        <span class="field field-text" data-hash="#account" id="account" style="min-width:180px;">UA213223130000026007233566001</span>
+    </div>
+    <div class="bank-row doc-block">
+        <span class="field field-text" data-hash="#bank-name" id="bank-name" style="min-width:180px;">АТ КБ &quot;ПРИВАТБАНК&quot;</span>
+    </div>
+    <div class="bank-row doc-block">
+        <span class="bank-label">(name of bank)</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  4. ДІЙСНЕ ДО                                                -->
+    <!-- ============================================================ -->
+    <div class="validity-line doc-block">
+        <span>Power of Attorney valid until</span>
+        <span class="field field-date" data-hash="#valid-until" id="valid-until" style="min-width:80px;">13.November.2026</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  5. ЗАГОЛОВОК                                                -->
+    <!-- ============================================================ -->
+    <div class="title-block">
+        PoA № <span class="field field-number" data-hash="#doc-number" id="doc-number" style="min-width:40px;">13</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  6. ДАТА ВИДАЧІ                                              -->
+    <!-- ============================================================ -->
+    <div class="issue-date-line doc-block">
+        <span>Date of Issue</span>
+        <span class="field field-date" data-hash="#issue-date" id="issue-date" style="min-width:80px;">14.October.2026</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  7. ВИДАНО                                                    -->
+    <!-- ============================================================ -->
+    <div class="issued-to-line doc-block">
+        <span>Issued on</span>
+        <span class="field field-text" data-hash="#person-name" id="person-name" style="min-width:180px;">Петренко Петро Петрович</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  8. ДОКУМЕНТ, ЩО ЗАСВІДЧУЄ ОСОБУ (перша частина)            -->
+    <!-- ============================================================ -->
+    <div class="doc-line doc-block">
+        <span>Identity Document</span>
+        <span class="field field-text" data-hash="#doc-type" id="doc-type" style="min-width:60px;">ID card</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  8.1 ПАСПОРТНІ ДАНІ (винесені в окремий рядок)              -->
+    <!-- ============================================================ -->
+    <div class="passport-line doc-block">
+        <span class="sub-label">Series</span>
+        <span class="field field-text" data-hash="#doc-series" id="doc-series" style="min-width:50px;"></span>
+        <span class="sub-label">№</span>
+        <span class="field field-text" data-hash="#doc-number-id" id="doc-number-id" style="min-width:90px;">009876543</span>
+        <span class="sub-label">Issued</span>
+        <span class="field field-text" data-hash="#doc-issued-by" id="doc-issued-by" style="min-width:70px;">7410</span>
+        <span class="sub-label">of</span>
+        <span class="field field-date" data-hash="#doc-issued-date" id="doc-issued-date" style="min-width:90px;">03.11.2021</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  9. НА ОТРИМАННЯ ВІД (з полем для назви постачальника)      -->
+    <!-- ============================================================ -->
+    <div class="receive-line doc-block">
+        <span>Authorized to Receive from</span>
+        <span class="field field-text" data-hash="#supplier-name" id="supplier-name" style="min-width:200px;">Постачальник А</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  10. ЦІННОСТЕЙ ЗА + поле наряду                              -->
+    <!-- ============================================================ -->
+    <div class="receive-line doc-block">
+        <span>Goods and Valuables for</span>
+        <span class="field field-large field-multiline" data-hash="#reference" id="reference" style="min-height:2.2em; line-height:1.15; white-space:pre-wrap; min-width:300px;">Рахунок 101 from 15.08.2026</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  11. ПЕРЕЛІК ЦІННОСТЕЙ                                       -->
+    <!-- ============================================================ -->
+    <div style="font-weight:700; margin:0.05em 0 0.02em 0;">List of Goods and Valuables to Be Received:</div>
+
+    <table class="items-table">
+        <thead>
+            <tr class="header">
+                <td class="col-num">Item No.</td>
+                <td class="col-name">Description of Goods and Valuables</td>
+                <td class="col-unit">Unit</td>
+                <td class="col-qty">Quantity (in words)</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-1" id="item-number-1">1</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-1" id="item-name-1">Цемент М500 (мішок 50 кг)</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-1" id="item-unit-1">шт</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-1" id="item-qty-1">Twelve and three thousand four hundred fifty-six ten-thousandths</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-2" id="item-number-2">2</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-2" id="item-name-2">Труба сталева 57х3,5</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-2" id="item-unit-2">м</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-2" id="item-qty-2">One</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-3" id="item-number-3">3</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-3" id="item-name-3">Фарба біла</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-3" id="item-unit-3">кг</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-3" id="item-qty-3">Zero and five tenths</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-4" id="item-number-4">4</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-4" id="item-name-4">Кабель ВВГ 3х2,5</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-4" id="item-unit-4">м</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-4" id="item-qty-4">Twenty-one and one ten-thousandth</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-5" id="item-number-5">5</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-5" id="item-name-5">Рукавички робочі</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-5" id="item-unit-5">пар</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-5" id="item-qty-5">Two</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-6" id="item-number-6">6</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-6" id="item-name-6">Пісок річковий</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-6" id="item-unit-6">т</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-6" id="item-qty-6">One thousand and two ten-thousandths</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-7" id="item-number-7">7</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-7" id="item-name-7">Розчинник</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-7" id="item-unit-7">л</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-7" id="item-qty-7">Fifteen and eleven ten-thousandths</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-8" id="item-number-8">8</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-8" id="item-name-8">Бетон М300</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-8" id="item-unit-8">м3</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-8" id="item-qty-8">Two million five hundred thousand and five tenths</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-9" id="item-number-9">9</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-9" id="item-name-9">Щебінь</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-9" id="item-unit-9">т</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-9" id="item-qty-9">One million and one ten-thousandth</span></td>
+            </tr><tr class="item-row">
+                <td class="col-num"><span class="field field-number" data-hash="#item-number-10" id="item-number-10">10</span></td>
+                <td class="col-name"><span class="field field-block" data-hash="#item-name-10" id="item-name-10">Лічильник імпульсів</span></td>
+                <td class="col-unit"><span class="field field-text" data-hash="#item-unit-10" id="item-unit-10">шт</span></td>
+                <td class="col-qty"><span class="field field-text" data-hash="#item-qty-10" id="item-qty-10">One billion</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ============================================================ -->
+    <!--  12. ПІДПИСИ (ОНОВЛЕНА СТРУКТУРА)                           -->
+    <!-- ============================================================ -->
+    <div class="signatures">
+
+        <!-- Підпис зі статичним підкресленням (з відступом на одну строку від таблиці) -->
+        <div class="sig-line sig-line-signature">
+            <span class="label">Signature</span>
+            <span class="static-underline"></span>
+        </div>
+
+        <!-- засвідчую + примітка (без поля для вводу між ними) -->
+        <div class="sig-line">
+            <span class="label">Cert.</span>
+            <span class="certify-note">(Specimen signature of the authorized recipient)</span>
+        </div>
+
+        <!-- Керівник підприємства + поле Павло ЄРЕМЄЄВ в цій же строкі -->
+        <div class="sig-line sig-line-indent">
+            <span class="label">Head of the Company_________________</span>
+            <span class="field field-text" data-hash="#manager-name" id="manager-name" style="min-width:180px; text-align:right; font-weight:600;">Коваленко Олександр Петрович</span>
+        </div>
+
+        <!-- Головний бухгалтер зі статичним підкресленням -->
+        <div class="sig-line sig-line-indent">
+            <span class="label">Chief Accountant_________________</span>
+            <span class="field field-text" data-hash="#buh-name" id="buh-name" style="min-width:180px; text-align:right; font-weight:600;">Малышева Анна</span>
+        </div>
+
+        <!-- Місце печатки -->
+        <div class="sig-line">
+            <div class="sig-stamp">
+                <span class="label">Place for Seal</span>
+                <span class="stamp-place">(Seal)</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!--  13. ІНСТРУКЦІЯ ДЛЯ АВТОМАТИЧНОГО ЗАПОВНЕННЯ               -->
+    <!-- ============================================================ -->
+
+</div>
+</body>
+</html>

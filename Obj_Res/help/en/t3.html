@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Comm.Prop.</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Comm.Prop.</h1>
+<p>Commercial proposal: selecting request items, prices, delivery term and approval.</p>
+<h2>Selecting a request</h2>
+<ul>
+<li>Select the «Customer», «Initiator», «My Company», «Request Date» and «Request no.». The «Request Information» table shows all items of the request: those included in the selected quote are marked «Quote№…», the rest «Request№…»; they can be added to the quote.</li>
+<li>In the «CP No.» list select a previously created quote or leave «№ КП_0» (a draft of a new one). The «CP Date» is set automatically and can be changed.</li>
+<li>The «ACT - Services Rendered» / «DN – Goods Delivery» switch defines the delivery document type; it is passed on to «Invoice» and «Deliveries / Shipment».</li>
+</ul>
+<h2>Filling in the table</h2>
+<ul>
+<li>For the items enter the Unit Price and Delivery Term. «Total excl. VAT» and «total incl. VAT» are calculated automatically; VAT is added if My Company is a VAT payer (the rate is taken from «Analytics / Program Settings»).</li>
+<li>The «Accept changes» button moves the edits into the rows; Delete removes the selected item from the quote.</li>
+</ul>
+<h2>Buttons</h2>
+<ul>
+<li>«Generate CP» creates a draft numbered 0 and writes the ticked items into it.</li>
+<li>«Save CP» assigns a number (the next free one in the whole database) and saves. If an already saved quote is selected, the same quote is edited.</li>
+<li>«CP – Approved» fixes the quote: its items are closed for editing and become available on the «Invoice» tab. Approval works per item: an item already approved in another quote is shown as «Quote№N - approved»; a quote containing such an item cannot be approved until the item is removed.</li>
+<li>«Clear» deletes the draft quote. «Export to file» creates a document in the New_Comm folder from the template in the Draft folder and opens it.</li>
+<li>At the bottom - the «Created files», «Drawings», «Contracts and Specifications» lists (right-click menu as on the «New Request» tab).</li>
+</ul>
+</body></html>

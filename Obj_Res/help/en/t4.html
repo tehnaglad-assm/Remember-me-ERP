@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset=windows-1251>
+<title>Invoice</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:24px auto;max-width:900px;padding:0 16px;line-height:1.45;color:#222;}
+h1{font-size:24px;border-bottom:2px solid #9ab;padding-bottom:6px;}
+h2{font-size:18px;margin-top:26px;color:#234;}
+li{margin:4px 0;}
+.nav{font-size:13px;margin:0 0 14px 0;}
+</style></head><body>
+<p class='nav'><a href='index.html'>Help contents</a></p>
+<h1>Invoice</h1>
+<p>An invoice based on an approved quote; after «Accepted for processing!» the invoice becomes an order.</p>
+<h2>Selection</h2>
+<ul>
+<li>Select the «Customer», «My Company», «Request Date», «Request no.» and «CP No.». The quote list contains approved quotes only. Next to them are «Customer Details» and «My Company Details» (choice of bank details). One quote corresponds to one invoice.</li>
+<li>The «Order Information» table shows the quote items: No., item, unit, quantity, price, totals, Delivery Term, Editing Status and Notes.</li>
+</ul>
+<h2>The «Contract» block</h2>
+<ul>
+<li>«Contract No.» and «Contract Date»; «Payment day» (Mon, Tue, Wed, Thu, Fri or Mon-Fri); «Payment count month» (Current or Next month); «Contract End»; «Payment Deferral Term»; «Director». The values of a new invoice are taken from the last invoice of this Customer + My Company pair, otherwise defaults are used.</li>
+<li>These data define the payment deferral date: counting starts from the shipment date (or from the 1st of the next month), the deferral term is added, then the date is moved forward to the nearest payment day.</li>
+<li>The delivery term from the «Contract» block has priority over the term from the quote.</li>
+</ul>
+<h2>Buttons</h2>
+<ul>
+<li>«Accept changes» moves the contract data and delivery term into the table.</li>
+<li>«Generate Invoice» creates the invoice; «Save Invoice» writes it to the database (the number is continuous for the selected My Company); «Clear» resets the form.</li>
+<li>«Accepted for processing!» turns the invoice into an Order (same number): editing is closed, and the «View Requests» tab gets the start date and the status «Order№N».</li>
+<li>«Export to file» creates a document in the New_Invoice folder from the template in the Draft folder and opens it.</li>
+</ul>
+</body></html>
