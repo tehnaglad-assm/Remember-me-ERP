@@ -1,0 +1,21 @@
+// Window_tabs.rc  (v10.31)
+//
+// Resource script for brcc32 - defines the application icon.
+// Compiles into Window_tabs.res, which must be linked into the .exe
+// via tlink32 (see the build command at the top of Window_tabs.asm).
+//
+// Resource ID 1 below MUST match the IDI_APPICON=1 constant defined
+// in Window_tabs.asm - LoadImageA(hInst, MAKEINTRESOURCE(IDI_APPICON), ...)
+// looks up the icon by this exact numeric ID.
+//
+// Build (run in the same folder as this file and app_icon.ico):
+//   brcc32 Window_tabs.rc
+//
+// app_icon.ico must be present in this same folder at build time.
+//
+// NOTE: kept pure ASCII on purpose (no Cyrillic) - brcc32 is an old
+// Borland tool and this avoids any risk of it mis-handling a non-ANSI
+// source encoding, unlike Window_tabs.asm which already has an
+// established CP1251 conversion step in your build process.
+
+1 ICON "app_icon.ico"
