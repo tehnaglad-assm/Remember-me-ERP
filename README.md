@@ -54,12 +54,6 @@
 
 1. Перейдіть у розділ **[Releases](https://github.com/tehnaglad-assm/Remember-me-ERP/releases)**.
 2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
-3. Запустіть інсталятор на ПК з ОС Windows.
-
-## Як завантажити та встановити / Download
-
-1. Перейдіть у розділ **[Releases](https://github.com/tehnaglad-assm/Remember-me-ERP/releases)**.
-2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
 3. За бажанням перевірте контрольну суму інсталятора, див. нижче.
 4. Запустіть інсталятор на ПК з ОС Windows.
 
