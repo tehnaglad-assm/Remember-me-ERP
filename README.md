@@ -56,6 +56,53 @@
 2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
 3. Запустіть інсталятор на ПК з ОС Windows.
 
+## Як завантажити та встановити / Download
+
+1. Перейдіть у розділ **[Releases](https://github.com/tehnaglad-assm/Remember-me-ERP/releases)**.
+2. Завантажте інсталятор **`Remember_Setup_10.710.exe`** (клієнт-серверна версія) та інструкцію з налаштування синхронізації (`Remember_me_GoogleDisk_instrukciya_uk.docx`).
+3. За бажанням перевірте контрольну суму інсталятора, див. нижче.
+4. Запустіть інсталятор на ПК з ОС Windows.
+
+> [!NOTE]
+> **Інсталятор поки не має цифрового підпису, тому Windows SmartScreen може показати попередження «невідомий видавець». Це нормально для нових програм без підпису.**
+>
+> **EN: The installer is not code-signed yet, so Windows SmartScreen may show an "unknown publisher" warning. This is normal for new unsigned programs.**
+
+### Перевірка контрольної суми / Verify the download
+
+Щоб переконатися, що файл завантажено без змін, порівняйте його контрольну суму SHA-256 з цим значенням:
+
+```
+db7bad79f9889563771067114e56e9e747d4dc696bc2e4207c0fbfa58a856755
+```
+
+Для перевірки нічого встановлювати не потрібно: команди `certutil` і PowerShell (`Get-FileHash`) вбудовані в Windows.
+
+1. Відкрийте папку із завантаженим файлом у Провіднику.
+2. Клацніть мишею в адресний рядок Провідника (угорі), введіть `cmd` і натисніть Enter. Відкриється чорне вікно командного рядка, яке не закриється саме.
+3. Введіть команду та натисніть Enter:
+
+```
+certutil -hashfile Remember_Setup_10.710.exe SHA256
+```
+
+4. У вікні з'явиться довгий рядок із 64 символів. Порівняйте його із значенням вище (регістр літер не має значення).
+
+Якщо вікно відкривається та одразу зникає, збережіть результат у файл і відкрийте його:
+
+```
+certutil -hashfile Remember_Setup_10.710.exe SHA256 > SHA.txt
+notepad SHA.txt
+```
+
+Те саме в PowerShell: у кроці 2 введіть в адресному рядку `powershell` замість `cmd`, а команда буде такою:
+
+```
+Get-FileHash .\Remember_Setup_10.710.exe -Algorithm SHA256
+```
+
+**EN:** Nothing needs to be installed: `certutil` and PowerShell are built into Windows. Open the folder with the downloaded file, type `cmd` in the Explorer address bar and press Enter, then run `certutil -hashfile Remember_Setup_10.710.exe SHA256`. Compare the resulting 64-character value with the SHA-256 above.
+
 ---
 
 ## 📊 Порівняння можливостей: Remember me vs 1С:Бухгалтерія / BAS
