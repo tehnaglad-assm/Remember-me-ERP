@@ -18,9 +18,9 @@
 </div>
 
 ### ⚡ Технологічна перевага: Чистий Асемблер (Pure Assembly)
-* **UA:** Програма повністю написана на **чистому асемблері (Win32 API)** без громіздких фреймворків та сторонніх бібліотек. Завдяки цьому дистрибутив займає всього **~2.4 МБ**, система миттєво запускається, споживає мінімум оперативної пам'яті та стабільно працює навіть на старих офісних ПК.
-* **EN:** Written entirely in **pure Assembly (Win32 API)** without heavy frameworks or third-party bloatware. This keeps the installer around **2.4 MB**, ensuring instant startup, minimal RAM usage, and smooth performance even on older office hardware.
-* **RU:** Программа полностью написана на **чистом ассемблере (Win32 API)** без громоздких фреймворков и сторонних библиотек. Благодаря этому дистрибутив весит всего **~2.4 МБ**, система мгновенно запускается, потребляет минимум оперативной памяти и стабильно работает даже на старых офисных ПК.
+* **UA:** Програма повністю написана на **чистому асемблері (Win32 API)** без громіздких фреймворків та сторонніх бібліотек. Завдяки цьому дистрибутив займає всього **~2.8 МБ**, система миттєво запускається, споживає мінімум оперативної пам'яті та стабільно працює навіть на старих офісних ПК.
+* **EN:** Written entirely in **pure Assembly (Win32 API)** without heavy frameworks or third-party bloatware. This keeps the installer around **2.8 MB**, ensuring instant startup, minimal RAM usage, and smooth performance even on older office hardware.
+* **RU:** Программа полностью написана на **чистом ассемблере (Win32 API)** без громоздких фреймворков и сторонних библиотек. Благодаря этому дистрибутив весит всего **~2.8 МБ**, система мгновенно запускается, потребляет минимум оперативной памяти и стабильно работает даже на старых офисных ПК.
 
 ---
 
@@ -71,13 +71,13 @@
 * **Безпека та контроль:** шифрування пакетів AES із загальним паролем, перевірка цілісності, розмежування прав кожного клієнта, пароль майстра, захист від одночасного запуску двох майстрів.
 * **Розумне вікно конфліктів:** автоматично виявляє дублі рахунку на КП, переплати, списання більше залишку складу чи замовлення, відвантаження більше залишку.
 * **Багатомовність «на льоту»:** миттєве перемикання інтерфейсу між українською (**UA**), російською (**RU**) та англійською (**EN**) мовами.
-* **Мінімальні системні вимоги:** інсталятор займає всього ~2.4 МБ, працює швидко навіть на слабких ПК під управлінням Windows.
+* **Мінімальні системні вимоги:** інсталятор займає всього ~2.8 МБ, працює швидко навіть на слабких ПК під управлінням Windows.
 
 ---
 
 ## English Summary
 
-**Remember me (v10.713 Off-line & Client-Server)** is a lightweight Windows ERP/CRM desktop application (~2.4 MB) for small and medium businesses: order tracking, quotes, invoices, inventory/warehouse management, procurement, payroll, and document workflow. Every document can also be saved as a Word (.doc) file.
+**Remember me (v10.713 Off-line & Client-Server)** is a lightweight Windows ERP/CRM desktop application (~2.8 MB) for small and medium businesses: order tracking, quotes, invoices, inventory/warehouse management, procurement, payroll, and document workflow. Every document can also be saved as a Word (.doc) file.
 
 * **Serverless Client-Server Sync:** Collaborate across multiple workstations via shared folders (Google Drive, OneDrive, Dropbox, Nextcloud, Syncthing, or LAN) with AES packet encryption, a master password and conflict resolution.
 * **Instant Multi-language UI:** Switch between Ukrainian, Russian, and English on the fly.
@@ -180,7 +180,7 @@ Get-FileHash .\Remember_Setup_10.713.exe -Algorithm SHA256
 | **Діловодство та документи** | Не є основною функцією | Доручення, накази, листи, єдиний архів підприємства, контроль виконання, каскадний миттєвий пошук |
 | **Друк та шаблони** | Типові друковані форми (налаштування через конфігуратор) | Гнучкі HTML-шаблони у папці `Draft` (легко редагуються самостійно, відкриваються в Excel/Word) та копія кожного документа у форматі Word (.doc) |
 | **Звітність та банк** | Декларації, ЄРПН, клієнт-банк, автооновлення законодавства | Немає (програма готує дані для бухгалтера; ставки податків коригуються вручну) |
-| **Встановлення та розмір** | Складне встановлення, дистрибутив займає гігабайти | Чистий асемблер: інсталятор ~2.8 МБ (після встановлення ~8.15 МБ), **програма не використовує реєстр Windows (установник створює лише запис для видалення)** |
+| **Встановлення та розмір** | Складне встановлення, дистрибутив займає гігабайти | Чистий асемблер: інсталятор ~2.8 МБ (після встановлення ~8.11 МБ), **програма не використовує реєстр Windows (установник створює лише запис для видалення)** |
 | **Вартість** | Платні ліцензії, підписка ІТС та послуги впровадження | **Повністю безкоштовно** |
 
 ---
@@ -226,3 +226,4 @@ Yes. Starting with version 10.713 every document (invoice, act, letter, order, d
 
 **6. Is the source code of version 10.713 available?**
 No. The repository contains the source code of version 10.710 only, for building and studying that version. The current version 10.713 is distributed as an installer in the Releases section.
+
