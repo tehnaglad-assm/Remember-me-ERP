@@ -112,7 +112,7 @@
 Щоб переконатися, що файл завантажено без змін, порівняйте його контрольну суму SHA-256 з цим значенням (для `Remember_Setup_10.713.exe`):
 
 ```
-ae31bd1b38f6af59f95d213cd33c1f25dbc2ef5ace883563b5c1ac75619e52da
+33b8664007bae7297b2ce37782dfd09090c441fdcf6d6b14ad438e2995ebf895
 ```
 
 Для перевірки нічого встановлювати не потрібно: команди `certutil` і PowerShell (`Get-FileHash`) вбудовані в Windows.
@@ -226,4 +226,3 @@ Yes. Starting with version 10.713 every document (invoice, act, letter, order, d
 
 **6. Is the source code of version 10.713 available?**
 No. The repository contains the source code of version 10.710 only, for building and studying that version. The current version 10.713 is distributed as an installer in the Releases section.
-
