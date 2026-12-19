@@ -9,7 +9,7 @@
 
 📂 **[Вихідний код версії 10.710 / Source code of v10.710](https://github.com/tehnaglad-assm/Remember-me-ERP/tree/main/Source_Commented)** · 📄 **[Ліцензія MIT / License](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/LICENSE)** · ⚠️ **[Застереження / Disclaimer](https://github.com/tehnaglad-assm/Remember-me-ERP/blob/main/DISCLAIMER.md)**
 
-<!-- 📦 **[Дзеркало завантаження та вихідний код модуля БД на SourceForge](https://sourceforge.net/projects/remember-me-erp/)** -->
+📦 **[Дзеркало завантаження та вихідний код модуля БД на SourceForge](https://sourceforge.net/projects/remember-me-erp/)**
 
 <div style="border-left:4px solid #bf8700;background:#fff8c5;color:#1f2328;padding:10px 16px;border-radius:6px;margin:16px 0;">
 <strong>ℹ️ UA: Вихідний код, розміщений у цьому репозиторії, відповідає версії 10.710 і призначений лише для збирання та вивчення саме цієї версії. Актуальна версія програми — 10.713 (інсталятор у розділі Releases); її вихідний код не публікується.</strong><br><br>
